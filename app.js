@@ -213,7 +213,7 @@
       Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === colorIdx ? "on" : ""; });
     }
     apply();
-    colorTimer = setInterval(function () { colorIdx = (colorIdx + 1) % MUSHAF_FILTERS.length; apply(); }, 2400);
+    colorTimer = setInterval(function () { colorIdx = (colorIdx + 1) % MUSHAF_FILTERS.length; apply(); }, 2000);
   }
 
   function buildFaq() {
