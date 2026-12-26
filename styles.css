@@ -441,3 +441,6 @@ img,svg,video{max-width:100%}
 /* ===== v20: banner three full rows, top row not cut ===== */
 .tools-banner img{height:352px;object-position:50% 24%}
 @media(max-width:640px){.tools-banner img{height:318px;object-position:50% 24%}}
+
+/* ===== v21: no ghost row under tools banner ===== */
+.tools-banner .shot-fade{display:none}
