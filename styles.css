@@ -433,3 +433,7 @@ img,svg,video{max-width:100%}
 /* ===== v18: banner rows centered, nothing cut ===== */
 .tools-banner img{height:330px;object-position:50% 27%}
 @media(max-width:640px){.tools-banner img{height:296px;object-position:50% 27%}}
+
+/* ===== v19: crop status bar out of mini phones ===== */
+.card-shot .shot img{aspect-ratio:9/19;object-position:50% 100%}
+.mini-phone img{aspect-ratio:9/19;object-position:50% 100%}
