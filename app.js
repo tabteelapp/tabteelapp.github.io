@@ -144,7 +144,7 @@
     SCREENS.forEach(function (kind, i) {
       var b = document.createElement("button");
       b.className = "thumb" + (kind === currentScreen ? " active" : "");
-      b.innerHTML = '<img loading="lazy" alt=""><span class="thumb-label"></span>';
+      b.innerHTML = '<span class="mini-phone"><img loading="lazy" alt=""></span>';
       b.querySelector("img").src = kind;
       b.querySelector(".thumb-label").textContent = t().gallery[i] || "";
       b.addEventListener("click", function () {
