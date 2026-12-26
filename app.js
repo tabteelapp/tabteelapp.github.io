@@ -198,14 +198,8 @@
     });
   }
 
-  var MUSHAF_FILTERS = [
-    "invert(0.92) sepia(0.35) hue-rotate(-12deg) brightness(1.02)",
-    "hue-rotate(78deg) saturate(1.5) brightness(1.12)",
-    "hue-rotate(185deg) saturate(1.6) brightness(1.15)",
-    "hue-rotate(292deg) saturate(1.35) brightness(1.12)",
-    "hue-rotate(138deg) saturate(1.55) brightness(1.14)",
-    "none"];
-  var colorTimer = null, colorIdx = 5;
+  var MUSHAF_FILTERS = window.MUSHAF_COLOR_IMGS || [];
+  var colorTimer = null, colorIdx = 0;
   function cycleMushafColors() {
     clearInterval(colorTimer);
     var img = el("showcaseScreen"), chip = el("colorChip"), dots = el("colorDots");
@@ -214,7 +208,7 @@
     chip.style.display = ""; dots.style.display = "";
     dots.innerHTML = MUSHAF_FILTERS.map(function () { return "<i></i>"; }).join("");
     function apply() {
-      img.style.filter = MUSHAF_FILTERS[colorIdx];
+      img.src = MUSHAF_FILTERS[colorIdx]; img.style.filter = "none";
       chip.textContent = t().mushaf_colors[colorIdx];
       Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === colorIdx ? "on" : ""; });
     }

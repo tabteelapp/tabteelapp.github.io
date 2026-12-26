@@ -471,3 +471,6 @@ img,svg,video{max-width:100%}
 .phone::before{top:19px;width:72px;height:19px;border-radius:999px;z-index:4}
 .color-chip{bottom:26px}
 .color-dots{bottom:62px}
+
+/* ===== v27: real Mushaf color screens, status bar pre-cropped ===== */
+#showcaseScreen{transition:opacity .5s ease}
