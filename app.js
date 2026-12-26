@@ -78,9 +78,23 @@
       '<button type="button" class="tasbih-btn" id="tasbihBtn" aria-label="tasbih"><span id="tasbihCount">' + tasbihCount + "</span></button>" +
       '<p class="scr-tap">' + esc(d.scr_tap) + " • 33</p>";
   }
+  var heroTimer = null, heroIdx = 0;
   function renderScreens() {
-    var hero = el("heroScreen");
-    if (hero) hero.src = "assets/home-" + lang + ".jpg";
+    var hero = el("heroScreen"), chip = el("heroChip");
+    if (!hero) return;
+    clearInterval(heroTimer);
+    if (lang !== "ar" || !window.THEME_SCREEN_IMGS) {
+      hero.src = "assets/home-" + lang + ".jpg";
+      if (chip) chip.style.display = "none";
+      return;
+    }
+    if (chip) chip.style.display = "";
+    function applyHero() {
+      hero.src = window.THEME_SCREEN_IMGS[heroIdx];
+      if (chip) chip.textContent = t().theme_names[heroIdx];
+    }
+    applyHero();
+    heroTimer = setInterval(function () { heroIdx = (heroIdx + 1) % window.THEME_SCREEN_IMGS.length; applyHero(); }, 2000);
   }
 
   function applyTheme() {
