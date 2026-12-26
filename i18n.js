@@ -8,7 +8,7 @@ ar: {
   hero_sub:"مواقيت صلاة دقيقة، مصحف كامل، أذكار وأدعية موثّقة، إذاعات إسلامية مباشرة، قصص الأنبياء، ومراجعة حفظ بصوتك — كل ذلك في تطبيق واحد هادئ وأنيق بأربع لغات.",
   verse:"﴿وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا﴾", verse_ref:"سورة المزمل — الآية ٨",
   cta_download:"حمّل التطبيق", cta_watch:"شاهد الفيديو التعريفي",
-  stat1_n:"٤", stat1_l:"لغات كاملة", stat2_n:"١٧", stat2_l:"أداة يومية", stat3_n:"٥", stat3_l:"ثيمات فاخرة", stat4_n:"٠", stat4_l:"إعلانات",
+  stat1_n:"4", stat1_l:"لغات كاملة", stat2_n:"17", stat2_l:"أداة يومية", stat3_n:"5", stat3_l:"ثيمات فاخرة", stat4_n:"0", stat4_l:"إعلانات",
   video_kicker:"الفيديو التعريفي", video_title:"تعرّف على تبتيل في دقيقتين", video_sub:"جولة هادئة داخل أقسام التطبيق ومميزاته، باللغة التي تختارها من الأعلى.",
   video_soon:"الفيديو التعريفي قريبًا", video_soon_sub:"نُعدّ لك فيديو يليق بتبتيل… ترقّبه قريبًا بإذن الله.",
   features_kicker:"لماذا تبتيل؟", features_title:"كل ما يحتاجه يومك الإيماني… في مكان واحد", features_sub:"صُمّم تبتيل ليكون رفيقًا يوميًا هادئًا: دقيق في المواقيت، موثّق في المحتوى، وجميل في كل تفصيلة.",
@@ -20,7 +20,7 @@ ar: {
     ["radio","إذاعات إسلامية مباشرة","إذاعة القرآن من القاهرة وبث مباشر للترجمات والتفسير والحديث والسيرة، مع بحث ومفضلة ومؤقّت نوم."],
     ["moon","قصص الأنبياء","مشاهد مرقّمة وسرد بالفصحى أو العامية المصرية، ووضع مشاهدة كامل، ومصادر قرآنية لكل قصة بالسورة والآية."]
   ],
-  tools_kicker:"أدوات يومية", tools_title:"١٧ أداة ترافقك طوال اليوم", tools_sub:"من القبلة والزكاة إلى التجويد ووضع المسافر — أدوات عملية موثّقة بلا تشتيت وبلا إعلانات.",
+  tools_kicker:"أدوات يومية", tools_title:"17 أداة ترافقك طوال اليوم", tools_sub:"من القبلة والزكاة إلى التجويد ووضع المسافر — أدوات عملية موثّقة بلا تشتيت وبلا إعلانات.",
   tools:["الأذكار","الأدعية","الرقية الشرعية","المسبحة الإلكترونية","اتجاه القبلة","مراجعة الحفظ","أسماء الله الحسنى","حاسبة الزكاة","المكتبة الإسلامية","دليلا الحج والعمرة","محول التاريخ الهجري","المساجد القريبة","بطاقات التهنئة والصدقة","حاسبة الميراث","دليل الحلال","التجويد في دقيقة","وضع المسافر"],
   showcase_kicker:"من داخل التطبيق", showcase_title:"واجهة هادئة… صُمّمت لتُشبه السكينة", showcase_sub:"اضغط على أي شاشة لعرضها مكبّرة داخل الهاتف.",
   gallery:["المصحف","مواقيت الصلاة","قصص الأنبياء","الزكاة والحلال","المسبحة التفاعلية"],
@@ -62,7 +62,7 @@ ar: {
     ["الشعار والهوية","شعار «تبتيل» وأيقونته وهويته البصرية ملك لأصحاب التطبيق، ولا يجوز استخدامها تجاريًا أو بما يوحي بارتباط رسمي دون إذن مسبق. مشاركة التطبيق نفسه ونشره بنية الصدقة الجارية مرحّب بها دائمًا."],
     ["تنبيه وتصحيح","إن لاحظت خطأ في التوثيق أو نسبة مصدر، يسعدنا تصحيحه؛ راسلنا على البريد الرسمي أسفل الصفحة وسنراجع الملاحظة بعناية."]
   ],
-  apk_btn:"تحميل التطبيق للأندرويد (APK)", apk_steps_title:"كيف تثبّت ملف APK؟ ثلاث خطوات بسيطة",
+  apk_soon_short:"قريبًا", apk_btn:"تحميل التطبيق للأندرويد (APK)", apk_steps_title:"كيف تثبّت ملف APK؟ ثلاث خطوات بسيطة",
   apk_steps:["حمّل ملف APK من الزر الذهبي أعلاه.","افتح الملف، واسمح بالتثبيت من هذا المصدر إذا طلب هاتفك ذلك.","اضغط «تثبيت» وافتح تبتيل… تقبّل الله منك."],
   scr_next:"الصلاة القادمة", scr_prayers:["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"], scr_countdown:"متبقٍ على الأذان",
   scr_mushaf:"المصحف الشريف", scr_surah:"سورة المزمل", scr_wird:"ورد اليوم",
@@ -133,7 +133,7 @@ en: {
     ["Logo and identity","The Tabteel logo, icon and visual identity belong to the app's owners and may not be used commercially or in a way implying official affiliation without prior permission. Sharing the app itself as sadaqah jariyah is always welcome."],
     ["Corrections","If you notice an error in documentation or source attribution, we would be glad to correct it; email us at the official address at the bottom of this page and we will review your note carefully."]
   ],
-  apk_btn:"Download the Android app (APK)", apk_steps_title:"How to install the APK — three simple steps",
+  apk_soon_short:"Coming soon", apk_btn:"Download the Android app (APK)", apk_steps_title:"How to install the APK — three simple steps",
   apk_steps:["Download the APK file from the gold button above.","Open the file and allow installation from this source if your phone asks.","Tap “Install” and open Tabteel… may Allah accept it from you."],
   scr_next:"Next prayer", scr_prayers:["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"], scr_countdown:"until the adhan",
   scr_mushaf:"The Noble Mushaf", scr_surah:"Surah Al-Muzzammil", scr_wird:"Today's wird",
@@ -204,7 +204,7 @@ fr: {
     ["Logo et identité","Le logo, l'icône et l'identité visuelle de Tabteel appartiennent aux propriétaires de l'application et ne peuvent être utilisés commercialement ni d'une manière suggérant une affiliation officielle sans autorisation préalable. Partager l'application elle-même en sadaqah jariyah est toujours bienvenu."],
     ["Corrections","Si vous remarquez une erreur de documentation ou d'attribution de source, nous serons heureux de la corriger ; écrivez-nous à l'adresse officielle en bas de cette page et nous examinerons votre remarque avec soin."]
   ],
-  apk_btn:"Télécharger l'application Android (APK)", apk_steps_title:"Comment installer l'APK — trois étapes simples",
+  apk_soon_short:"Bientôt", apk_btn:"Télécharger l'application Android (APK)", apk_steps_title:"Comment installer l'APK — trois étapes simples",
   apk_steps:["Téléchargez le fichier APK depuis le bouton doré ci-dessus.","Ouvrez le fichier et autorisez l'installation depuis cette source si votre téléphone le demande.","Appuyez sur « Installer » et ouvrez Tabteel… qu'Allah l'accepte de vous."],
   scr_next:"Prochaine prière", scr_prayers:["Fajr","Lever du soleil","Dhuhr","Asr","Maghrib","Isha"], scr_countdown:"avant l'adhan",
   scr_mushaf:"Le Noble Mushaf", scr_surah:"Sourate Al-Muzzammil", scr_wird:"Wird du jour",
@@ -275,7 +275,7 @@ ur: {
     ["لوگو اور شناخت","تبتيل کا لوگو، آئیکن اور بصری شناخت ایپ کے مالکان کی ملکیت ہیں اور پیشگی اجازت کے بغیر تجارتی طور پر یا سرکاری وابستگی کا تاثر دینے والے انداز میں استعمال نہیں ہو سکتے۔ ایپ کو صدقہ جاریہ کے طور پر بانٹنا ہمیشہ خوش آئند ہے۔"],
     ["اصلاح","اگر آپ کو دستاویز یا مصدر کی نسبت میں کوئی غلطی نظر آئے تو ہمیں اسے درست کر کے خوشی ہوگی؛ صفحے کے آخر میں دیے گئے سرکاری ای میل پر لکھیں اور ہم آپ کے نوٹ کا بغور جائزہ لیں گے۔"]
   ],
-  apk_btn:"اینڈرائیڈ ایپ ڈاؤن لوڈ کریں (APK)", apk_steps_title:"APK کیسے انسٹال کریں؟ تین آسان مراحل",
+  apk_soon_short:"جلد آ رہا ہے", apk_btn:"اینڈرائیڈ ایپ ڈاؤن لوڈ کریں (APK)", apk_steps_title:"APK کیسے انسٹال کریں؟ تین آسان مراحل",
   apk_steps:["اوپر والے سنہرے بٹن سے APK فائل ڈاؤن لوڈ کریں۔","فائل کھولیں اور اگر فون پوچھے تو اس ذریعے سے انسٹال کی اجازت دیں۔","«انسٹال» دبائیں اور تبتيل کھولیں… اللہ قبول فرمائے۔"],
   scr_next:"اگلی نماز", scr_prayers:["فجر","طلوعِ آفتاب","ظہر","عصر","مغرب","عشاء"], scr_countdown:"اذان میں باقی",
   scr_mushaf:"مصحف شریف", scr_surah:"سورۃ المزمل", scr_wird:"آج کا ورد",

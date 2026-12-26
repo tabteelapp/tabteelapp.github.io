@@ -287,3 +287,14 @@ footer ul a:hover{color:var(--accent)}
   .hero{padding:44px 0 64px}
   .poster-logo{height:78px}
 }
+
+/* ===== v3: no horizontal overflow anywhere ===== */
+html,body{overflow-x:clip;max-width:100%}
+.phone-glow{width:min(420px,92vw);height:min(420px,92vw)}
+.phone-stage{max-width:100%}
+img,svg,video{max-width:100%}
+.theme-bar{position:static;max-width:100%}
+.wrap{max-width:1180px}
+.btn-apk{flex-wrap:nowrap;text-align:center}
+@media(max-width:640px){.btn-apk{font-size:1rem;padding:16px 20px}}
+.store-btn .glyph svg{width:24px;height:24px;display:block}

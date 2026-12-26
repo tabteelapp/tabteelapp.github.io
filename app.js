@@ -168,7 +168,7 @@
     var a = document.createElement("a");
     a.className = "store-btn" + (live ? "" : " soon");
     a.innerHTML = '<span class="glyph"></span><span><small></small><span class="lbl"></span></span>';
-    a.querySelector(".glyph").textContent = glyph;
+    if (glyph.charAt(0) === "<") a.querySelector(".glyph").innerHTML = glyph; else a.querySelector(".glyph").textContent = glyph;
     a.querySelector("small").textContent = small;
     a.querySelector(".lbl").textContent = label;
     if (live && href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
@@ -184,17 +184,17 @@
       var a = document.createElement("a");
       a.className = "btn btn-apk";
       a.innerHTML = '<span class="apk-glyph">⬇</span><span></span>';
-      a.querySelector("span:last-child").textContent = c.apkDownloadUrl ? t().apk_btn : t().apk_btn + " — " + t().apk_soon;
+      a.querySelector("span:last-child").textContent = c.apkDownloadUrl ? t().apk_btn : t().apk_btn + " • " + t().apk_soon_short;
       if (c.apkDownloadUrl) { a.href = c.apkDownloadUrl; a.setAttribute("download", ""); }
       else { a.href = "#download"; a.classList.add("soon"); }
       primary.appendChild(a);
     }
     row.innerHTML = "";
-    row.appendChild(storeButton("▶", "Google Play",
-      c.showGooglePlayLive ? t().play_live : t().play_soon,
+    row.appendChild(storeButton('<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>', "Google Play",
+      c.showGooglePlayLive ? t().play_live : t().apk_soon_short,
       c.googlePlayUrl, c.showGooglePlayLive && !!c.googlePlayUrl));
-    row.appendChild(storeButton("", "App Store",
-      c.showAppStoreLive ? t().store_live : t().store_soon,
+    row.appendChild(storeButton('<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.38 2.1 2.94 3.6 2.88 1.44-.06 1.99-.93 3.73-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.06-4.6zM14.16 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64z"/></svg>', "App Store",
+      c.showAppStoreLive ? t().store_live : t().apk_soon_short,
       c.appStoreUrl, c.showAppStoreLive && !!c.appStoreUrl));
     var steps = el("apkStepsList");
     if (steps) {
