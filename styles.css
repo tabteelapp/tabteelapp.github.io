@@ -474,3 +474,8 @@ img,svg,video{max-width:100%}
 
 /* ===== v27: real Mushaf color screens, status bar pre-cropped ===== */
 #showcaseScreen{transition:opacity .5s ease}
+
+/* ===== v31: no captions, precise top crop, taller phone ===== */
+.color-chip,.color-dots{display:none!important}
+.phone{aspect-ratio:9/19.9}
+.phone img{object-position:50% 0}

@@ -94,7 +94,7 @@
       if (chip) chip.textContent = t().theme_names[heroIdx];
     }
     applyHero();
-    heroTimer = setInterval(function () { heroIdx = (heroIdx + 1) % window.THEME_SCREEN_IMGS.length; applyHero(); }, 2000);
+    heroTimer = setInterval(function () { heroIdx = (heroIdx + 1) % window.THEME_SCREEN_IMGS.length; applyHero(); }, 3000);
   }
 
   function applyTheme() {
@@ -227,7 +227,7 @@
       Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === colorIdx ? "on" : ""; });
     }
     apply();
-    colorTimer = setInterval(function () { colorIdx = (colorIdx + 1) % MUSHAF_FILTERS.length; apply(); }, 2000);
+    colorTimer = setInterval(function () { colorIdx = (colorIdx + 1) % MUSHAF_FILTERS.length; apply(); }, 3000);
   }
 
   function buildFaq() {
