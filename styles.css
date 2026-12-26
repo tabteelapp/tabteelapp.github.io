@@ -429,3 +429,7 @@ img,svg,video{max-width:100%}
   .theme-card:last-child{grid-column:span 2}
   .mushaf-colors{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ===== v18: banner rows centered, nothing cut ===== */
+.tools-banner img{height:330px;object-position:50% 27%}
+@media(max-width:640px){.tools-banner img{height:296px;object-position:50% 27%}}
