@@ -404,3 +404,7 @@ img,svg,video{max-width:100%}
   .tool-icon{width:40px;height:40px;border-radius:12px}
   .tool-icon svg{width:22px;height:22px}
 }
+
+/* ===== v16: tools banner shows title + two full rows ===== */
+.tools-banner img{height:380px;object-position:50% 30%}
+@media(max-width:640px){.tools-banner img{height:342px;object-position:50% 30%}}
