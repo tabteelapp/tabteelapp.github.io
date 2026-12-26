@@ -322,7 +322,10 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = t().dir;
     localStorage.setItem("tabteel-lang", lang);
-    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    document.querySelectorAll("[data-setlang]").forEach(function (b) {
+    b.addEventListener("click", function () { lang = b.dataset.setlang; applyLanguage(); });
+  });
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
     var cyc = el("langCycle");
@@ -334,6 +337,9 @@
     renderScreens();
   }
 
+  document.querySelectorAll("[data-setlang]").forEach(function (b) {
+    b.addEventListener("click", function () { lang = b.dataset.setlang; applyLanguage(); });
+  });
   document.querySelectorAll(".lang-switch button").forEach(function (b) {
     b.addEventListener("click", function () { lang = b.dataset.lang; applyLanguage(); });
   });
