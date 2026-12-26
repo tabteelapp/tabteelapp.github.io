@@ -110,10 +110,14 @@
   function buildFeatures() {
     var g = el("featuresGrid"); if (!g) return;
     g.innerHTML = "";
-    t().features.forEach(function (f) {
+    var shots = ["assets/home-" + lang + ".jpg", "assets/mushaf.jpg", "assets/azkar.jpg",
+                 "assets/hifz.jpg", "assets/radio.jpg", "assets/stories.jpg"];
+    t().features.forEach(function (f, i) {
       var d = document.createElement("article");
-      d.className = "card reveal in";
-      d.innerHTML = '<div class="icon"></div><h3></h3><p></p>';
+      d.className = "card card-shot reveal in";
+      d.innerHTML = '<div class="shot"><img loading="lazy" alt=""><span class="shot-fade"></span><div class="icon"></div></div>' +
+                    '<div class="card-body"><h3></h3><p></p></div>';
+      d.querySelector(".shot img").src = shots[i];
       d.querySelector(".icon").innerHTML = ICONS[f[0]] || ICONS.moon;
       d.querySelector("h3").textContent = f[1];
       d.querySelector("p").textContent = f[2];
