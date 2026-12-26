@@ -13,17 +13,17 @@ ar: {
   video_soon:"الفيديو التعريفي قريبًا", video_soon_sub:"نُعدّ لك فيديو يليق بتبتيل… ترقّبه قريبًا بإذن الله.",
   features_kicker:"لماذا تبتيل؟", features_title:"كل ما يحتاجه يومك الإيماني… في مكان واحد", features_sub:"صُمّم تبتيل ليكون رفيقًا يوميًا هادئًا: دقيق في المواقيت، موثّق في المحتوى، وجميل في كل تفصيلة.",
   features:[
-    ["🕌","مواقيت صلاة دقيقة","عدّ تنازلي للأذان، تتبّع صلواتك، وقتا الضحى والثلث الأخير من الليل، التاريخ الهجري، وودجت للشاشة الرئيسية."],
-    ["📖","مصحف كامل وورد يومي","النص الكامل مع فهرس بالسورة والجزء والحزب والصفحة، علامات مرجعية، تلاوة صوتية، وستة ألوان للقراءة."],
-    ["🤲","أذكار وأدعية موثّقة","أذكار الصباح والمساء وبعد الصلاة وقبل النوم بعدّاد وفضل كل ذكر، وأدعية مصنّفة بمصادرها، ورقية شرعية قراءة واستماعًا."],
-    ["🎙️","راجع حفظك بصوتك","اقرأ من حفظك فتظهر الكلمات أثناء تلاوتك، مع عدّ الأخطاء وتلميحات وأوضاع تدريب متعددة وسجلّ لمراجعاتك."],
-    ["📻","إذاعات إسلامية مباشرة","إذاعة القرآن من القاهرة وبث مباشر للترجمات والتفسير والحديث والسيرة، مع بحث ومفضلة ومؤقّت نوم."],
-    ["🌙","قصص الأنبياء","مشاهد مرقّمة وسرد بالفصحى أو العامية المصرية، ووضع مشاهدة كامل، ومصادر قرآنية لكل قصة بالسورة والآية."]
+    ["mosque","مواقيت صلاة دقيقة","عدّ تنازلي للأذان، تتبّع صلواتك، وقتا الضحى والثلث الأخير من الليل، التاريخ الهجري، وودجت للشاشة الرئيسية."],
+    ["mushaf","مصحف كامل وورد يومي","النص الكامل مع فهرس بالسورة والجزء والحزب والصفحة، علامات مرجعية، تلاوة صوتية، وستة ألوان للقراءة."],
+    ["dua","أذكار وأدعية موثّقة","أذكار الصباح والمساء وبعد الصلاة وقبل النوم بعدّاد وفضل كل ذكر، وأدعية مصنّفة بمصادرها، ورقية شرعية قراءة واستماعًا."],
+    ["mic","راجع حفظك بصوتك","اقرأ من حفظك فتظهر الكلمات أثناء تلاوتك، مع عدّ الأخطاء وتلميحات وأوضاع تدريب متعددة وسجلّ لمراجعاتك."],
+    ["radio","إذاعات إسلامية مباشرة","إذاعة القرآن من القاهرة وبث مباشر للترجمات والتفسير والحديث والسيرة، مع بحث ومفضلة ومؤقّت نوم."],
+    ["moon","قصص الأنبياء","مشاهد مرقّمة وسرد بالفصحى أو العامية المصرية، ووضع مشاهدة كامل، ومصادر قرآنية لكل قصة بالسورة والآية."]
   ],
   tools_kicker:"أدوات يومية", tools_title:"١٧ أداة ترافقك طوال اليوم", tools_sub:"من القبلة والزكاة إلى التجويد ووضع المسافر — أدوات عملية موثّقة بلا تشتيت وبلا إعلانات.",
   tools:["الأذكار","الأدعية","الرقية الشرعية","المسبحة الإلكترونية","اتجاه القبلة","مراجعة الحفظ","أسماء الله الحسنى","حاسبة الزكاة","المكتبة الإسلامية","دليلا الحج والعمرة","محول التاريخ الهجري","المساجد القريبة","بطاقات التهنئة والصدقة","حاسبة الميراث","دليل الحلال","التجويد في دقيقة","وضع المسافر"],
   showcase_kicker:"من داخل التطبيق", showcase_title:"واجهة هادئة… صُمّمت لتُشبه السكينة", showcase_sub:"اضغط على أي شاشة لعرضها مكبّرة داخل الهاتف.",
-  gallery:["الرئيسية ومواقيت الصلاة","المصحف","أذكار الصباح","قصص الأنبياء","مراجعة الحفظ","الإذاعات","الأدوات اليومية","اتجاه القبلة"],
+  gallery:["المصحف","مواقيت الصلاة","قصص الأنبياء","الزكاة والحلال","المسبحة التفاعلية"],
   themes_kicker:"التخصيص", themes_title:"خمسة ثيمات… جرّبها الآن على هذا الموقع", themes_sub:"اختر أي ثيم من الشريط بالأعلى وسيتغيّر الموقع كاملًا فورًا، تمامًا كما يتغيّر التطبيق بين يديك.",
   theme_names:["الزمردي الذهبي","الياقوتي الملكي","اللؤلؤي الوردي","الفيروزي المكي","الأسود الذهبي"],
   lang_kicker:"أربع لغات", lang_title:"تبتيل يتحدث لغتك", lang_sub:"واجهة كاملة بالعربية والإنجليزية والفرنسية والأردية، مع معانٍ مترجمة للأذكار والأدعية، وسرد قصص الأنبياء بالعربية فصحى وعامية.",
@@ -62,7 +62,14 @@ ar: {
     ["الشعار والهوية","شعار «تبتيل» وأيقونته وهويته البصرية ملك لأصحاب التطبيق، ولا يجوز استخدامها تجاريًا أو بما يوحي بارتباط رسمي دون إذن مسبق. مشاركة التطبيق نفسه ونشره بنية الصدقة الجارية مرحّب بها دائمًا."],
     ["تنبيه وتصحيح","إن لاحظت خطأ في التوثيق أو نسبة مصدر، يسعدنا تصحيحه؛ راسلنا على البريد الرسمي أسفل الصفحة وسنراجع الملاحظة بعناية."]
   ],
-  back_home:"العودة إلى الرئيسية"
+  apk_btn:"تحميل التطبيق للأندرويد (APK)", apk_steps_title:"كيف تثبّت ملف APK؟ ثلاث خطوات بسيطة",
+  apk_steps:["حمّل ملف APK من الزر الذهبي أعلاه.","افتح الملف، واسمح بالتثبيت من هذا المصدر إذا طلب هاتفك ذلك.","اضغط «تثبيت» وافتح تبتيل… تقبّل الله منك."],
+  scr_next:"الصلاة القادمة", scr_prayers:["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"], scr_countdown:"متبقٍ على الأذان",
+  scr_mushaf:"المصحف الشريف", scr_surah:"سورة المزمل", scr_wird:"ورد اليوم",
+  scr_stories:"قصص الأنبياء", scr_story_names:["قصة آدم عليه السلام","قصة نوح عليه السلام","قصة يوسف عليه السلام","قصة موسى عليه السلام"],
+  scr_zakat:"حاسبة الزكاة", scr_zakat_due:"الزكاة المستحقة", scr_halal:"دليل الحلال", scr_halal_ok:"حلال ✓",
+  scr_tasbih:"المسبحة", scr_dhikr:"سُبْحَانَ الله", scr_tap:"اضغط الدائرة للتسبيح",
+    back_home:"العودة إلى الرئيسية"
 },
 en: {
   dir:"ltr", langName:"English",
@@ -77,17 +84,17 @@ en: {
   video_soon:"Promo video coming soon", video_soon_sub:"We are preparing a video worthy of Tabteel… coming soon, God willing.",
   features_kicker:"Why Tabteel?", features_title:"Everything your day of worship needs, in one place", features_sub:"Tabteel is designed as a calm daily companion: precise in prayer times, authenticated in content, and beautiful in every detail.",
   features:[
-    ["🕌","Precise prayer times","Adhan countdown, prayer tracking, Duha and last-third-of-the-night times, Hijri date, and a home-screen widget."],
-    ["📖","Full Mushaf & daily wird","The complete text with an index by surah, juz, hizb and page, bookmarks, audio recitation, and six reading colors."],
-    ["🤲","Authenticated adhkar & duas","Morning, evening, after-prayer and sleep adhkar with counters and virtues, categorized duas with sources, and ruqyah to read or hear."],
-    ["🎙️","Review your memorization aloud","Recite from memory as words appear with your voice, with error counting, hints, several training modes, and a review log."],
-    ["📻","Live Islamic radio","Cairo Quran Radio and live broadcasts of translations, tafsir, hadith and seerah, with search, favorites, and a sleep timer."],
-    ["🌙","Stories of the Prophets","Numbered scenes narrated in Fusha or Egyptian dialect, a full watch mode, and Quranic sources for every story by surah and ayah."]
+    ["mosque","Precise prayer times","Adhan countdown, prayer tracking, Duha and last-third-of-the-night times, Hijri date, and a home-screen widget."],
+    ["mushaf","Full Mushaf & daily wird","The complete text with an index by surah, juz, hizb and page, bookmarks, audio recitation, and six reading colors."],
+    ["dua","Authenticated adhkar & duas","Morning, evening, after-prayer and sleep adhkar with counters and virtues, categorized duas with sources, and ruqyah to read or hear."],
+    ["mic","Review your memorization aloud","Recite from memory as words appear with your voice, with error counting, hints, several training modes, and a review log."],
+    ["radio","Live Islamic radio","Cairo Quran Radio and live broadcasts of translations, tafsir, hadith and seerah, with search, favorites, and a sleep timer."],
+    ["moon","Stories of the Prophets","Numbered scenes narrated in Fusha or Egyptian dialect, a full watch mode, and Quranic sources for every story by surah and ayah."]
   ],
   tools_kicker:"Daily tools", tools_title:"17 tools that accompany your day", tools_sub:"From qibla and zakat to tajweed and traveler mode — practical, authenticated tools with no distractions and no ads.",
   tools:["Adhkar","Duas","Ruqyah","Digital tasbih","Qibla direction","Memorization review","Names of Allah","Zakat calculator","Islamic library","Hajj & Umrah guides","Hijri date converter","Nearby mosques","Greeting & sadaqah cards","Inheritance calculator","Halal guide","Tajweed in a minute","Traveler mode"],
   showcase_kicker:"Inside the app", showcase_title:"A serene interface, designed for tranquility", showcase_sub:"Tap any screen to view it enlarged inside the phone.",
-  gallery:["Home & prayer times","The Mushaf","Morning adhkar","Stories of the Prophets","Memorization review","Radio","Daily tools","Qibla direction"],
+  gallery:["The Mushaf","Prayer times","Stories of the Prophets","Zakat & Halal","Interactive tasbih"],
   themes_kicker:"Personalization", themes_title:"Five themes — try them live on this website", themes_sub:"Pick any theme from the bar above and the whole website changes instantly, just as the app changes in your hands.",
   theme_names:["Emerald Gold","Royal Sapphire","Pearl Rose","Makkan Turquoise","Obsidian Gold"],
   lang_kicker:"Four languages", lang_title:"Tabteel speaks your language", lang_sub:"A complete interface in Arabic, English, French and Urdu, with translated meanings for adhkar and duas, and Prophet-story narration in Arabic, Fusha and Egyptian.",
@@ -126,7 +133,14 @@ en: {
     ["Logo and identity","The Tabteel logo, icon and visual identity belong to the app's owners and may not be used commercially or in a way implying official affiliation without prior permission. Sharing the app itself as sadaqah jariyah is always welcome."],
     ["Corrections","If you notice an error in documentation or source attribution, we would be glad to correct it; email us at the official address at the bottom of this page and we will review your note carefully."]
   ],
-  back_home:"Back to home"
+  apk_btn:"Download the Android app (APK)", apk_steps_title:"How to install the APK — three simple steps",
+  apk_steps:["Download the APK file from the gold button above.","Open the file and allow installation from this source if your phone asks.","Tap “Install” and open Tabteel… may Allah accept it from you."],
+  scr_next:"Next prayer", scr_prayers:["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"], scr_countdown:"until the adhan",
+  scr_mushaf:"The Noble Mushaf", scr_surah:"Surah Al-Muzzammil", scr_wird:"Today's wird",
+  scr_stories:"Stories of the Prophets", scr_story_names:["Adam (peace be upon him)","Nuh (peace be upon him)","Yusuf (peace be upon him)","Musa (peace be upon him)"],
+  scr_zakat:"Zakat calculator", scr_zakat_due:"Zakat due", scr_halal:"Halal guide", scr_halal_ok:"Halal ✓",
+  scr_tasbih:"Tasbih", scr_dhikr:"Subhan Allah", scr_tap:"Tap the circle to count",
+    back_home:"Back to home"
 },
 fr: {
   dir:"ltr", langName:"Français",
@@ -141,17 +155,17 @@ fr: {
   video_soon:"Vidéo de présentation bientôt disponible", video_soon_sub:"Nous préparons une vidéo à la hauteur de Tabteel… bientôt, si Dieu le veut.",
   features_kicker:"Pourquoi Tabteel ?", features_title:"Tout ce dont votre journée de culte a besoin, en un seul endroit", features_sub:"Tabteel est pensé comme un compagnon quotidien apaisé : précis dans les horaires, authentifié dans le contenu, et beau dans chaque détail.",
   features:[
-    ["🕌","Horaires de prière précis","Compte à rebours de l'adhan, suivi des prières, heures du Duha et du dernier tiers de la nuit, date hégirienne et widget d'écran d'accueil."],
-    ["📖","Mushaf complet et wird quotidien","Le texte intégral avec index par sourate, juz, hizb et page, signets, récitation audio et six couleurs de lecture."],
-    ["🤲","Adhkar et invocations authentifiés","Adhkar du matin, du soir, après la prière et avant le sommeil avec compteurs et mérites, invocations classées avec sources, et ruqyah à lire ou écouter."],
-    ["🎙️","Révisez votre mémorisation à voix haute","Récitez de mémoire pendant que les mots apparaissent au fil de votre voix, avec comptage des erreurs, indices, plusieurs modes d'entraînement et journal de révision."],
-    ["📻","Radio islamique en direct","La radio du Coran du Caire et des diffusions en direct de traductions, tafsir, hadith et sira, avec recherche, favoris et minuterie de sommeil."],
-    ["🌙","Histoires des Prophètes","Des scènes numérotées narrées en fusha ou en dialecte égyptien, un mode visionnage complet, et les sources coraniques de chaque histoire par sourate et verset."]
+    ["mosque","Horaires de prière précis","Compte à rebours de l'adhan, suivi des prières, heures du Duha et du dernier tiers de la nuit, date hégirienne et widget d'écran d'accueil."],
+    ["mushaf","Mushaf complet et wird quotidien","Le texte intégral avec index par sourate, juz, hizb et page, signets, récitation audio et six couleurs de lecture."],
+    ["dua","Adhkar et invocations authentifiés","Adhkar du matin, du soir, après la prière et avant le sommeil avec compteurs et mérites, invocations classées avec sources, et ruqyah à lire ou écouter."],
+    ["mic","Révisez votre mémorisation à voix haute","Récitez de mémoire pendant que les mots apparaissent au fil de votre voix, avec comptage des erreurs, indices, plusieurs modes d'entraînement et journal de révision."],
+    ["radio","Radio islamique en direct","La radio du Coran du Caire et des diffusions en direct de traductions, tafsir, hadith et sira, avec recherche, favoris et minuterie de sommeil."],
+    ["moon","Histoires des Prophètes","Des scènes numérotées narrées en fusha ou en dialecte égyptien, un mode visionnage complet, et les sources coraniques de chaque histoire par sourate et verset."]
   ],
   tools_kicker:"Outils quotidiens", tools_title:"17 outils qui accompagnent votre journée", tools_sub:"De la qibla et la zakat au tajwid et au mode voyageur — des outils pratiques et authentifiés, sans distraction ni publicité.",
   tools:["Adhkar","Invocations","Ruqyah","Tasbih numérique","Direction de la qibla","Révision de mémorisation","Noms d'Allah","Calculateur de zakat","Bibliothèque islamique","Guides du Hajj et de la Omra","Convertisseur hégirien","Mosquées à proximité","Cartes de vœux et sadaqah","Calculateur d'héritage","Guide halal","Tajwid en une minute","Mode voyageur"],
   showcase_kicker:"Dans l'application", showcase_title:"Une interface sereine, pensée pour la tranquillité", showcase_sub:"Touchez un écran pour l'afficher en grand dans le téléphone.",
-  gallery:["Accueil et horaires de prière","Le Mushaf","Adhkar du matin","Histoires des Prophètes","Révision de mémorisation","Radio","Outils quotidiens","Direction de la qibla"],
+  gallery:["Le Mushaf","Horaires de prière","Histoires des Prophètes","Zakat et Halal","Tasbih interactif"],
   themes_kicker:"Personnalisation", themes_title:"Cinq thèmes — essayez-les en direct sur ce site", themes_sub:"Choisissez un thème dans la barre ci-dessus et tout le site change instantanément, comme l'application entre vos mains.",
   theme_names:["Émeraude Doré","Saphir Royal","Perle Rose","Turquoise Mecquoise","Obsidienne Dorée"],
   lang_kicker:"Quatre langues", lang_title:"Tabteel parle votre langue", lang_sub:"Une interface complète en arabe, anglais, français et ourdou, avec les significations traduites des adhkar et invocations, et la narration des histoires des Prophètes en arabe, fusha et égyptien.",
@@ -190,7 +204,14 @@ fr: {
     ["Logo et identité","Le logo, l'icône et l'identité visuelle de Tabteel appartiennent aux propriétaires de l'application et ne peuvent être utilisés commercialement ni d'une manière suggérant une affiliation officielle sans autorisation préalable. Partager l'application elle-même en sadaqah jariyah est toujours bienvenu."],
     ["Corrections","Si vous remarquez une erreur de documentation ou d'attribution de source, nous serons heureux de la corriger ; écrivez-nous à l'adresse officielle en bas de cette page et nous examinerons votre remarque avec soin."]
   ],
-  back_home:"Retour à l'accueil"
+  apk_btn:"Télécharger l'application Android (APK)", apk_steps_title:"Comment installer l'APK — trois étapes simples",
+  apk_steps:["Téléchargez le fichier APK depuis le bouton doré ci-dessus.","Ouvrez le fichier et autorisez l'installation depuis cette source si votre téléphone le demande.","Appuyez sur « Installer » et ouvrez Tabteel… qu'Allah l'accepte de vous."],
+  scr_next:"Prochaine prière", scr_prayers:["Fajr","Lever du soleil","Dhuhr","Asr","Maghrib","Isha"], scr_countdown:"avant l'adhan",
+  scr_mushaf:"Le Noble Mushaf", scr_surah:"Sourate Al-Muzzammil", scr_wird:"Wird du jour",
+  scr_stories:"Histoires des Prophètes", scr_story_names:["Adam (paix sur lui)","Nuh (paix sur lui)","Yusuf (paix sur lui)","Musa (paix sur lui)"],
+  scr_zakat:"Calculateur de zakat", scr_zakat_due:"Zakat due", scr_halal:"Guide halal", scr_halal_ok:"Halal ✓",
+  scr_tasbih:"Tasbih", scr_dhikr:"Subhan Allah", scr_tap:"Touchez le cercle pour compter",
+    back_home:"Retour à l'accueil"
 },
 ur: {
   dir:"rtl", langName:"اردو",
@@ -205,17 +226,17 @@ ur: {
   video_soon:"تعارفی ویڈیو جلد آ رہی ہے", video_soon_sub:"ہم تبتيل کے شایانِ شان ویڈیو تیار کر رہے ہیں… ان شاء اللہ جلد آئے گی۔",
   features_kicker:"تبتيل ہی کیوں؟", features_title:"آپ کے عبادت بھرے دن کی ہر ضرورت، ایک ہی جگہ", features_sub:"تبتيل کو ایک پُرسکون روزمرہ ساتھی کے طور پر بنایا گیا ہے: اوقات میں درست، مواد میں مستند اور ہر تفصیل میں خوبصورت۔",
   features:[
-    ["🕌","درست اوقاتِ نماز","اذان کی الٹی گنتی، نمازوں کی نگرانی، چاشت اور رات کے آخری تہائی کے اوقات، ہجری تاریخ اور ہوم اسکرین وِجٹ۔"],
-    ["📖","مکمل مصحف اور روزانہ ورد","مکمل متن سورت، جز، حزب اور صفحے کے اشاریے کے ساتھ، بک مارکس، صوتی تلاوت اور مطالعے کے چھ رنگ۔"],
-    ["🤲","مستند اذکار و دعائیں","صبح، شام، نماز کے بعد اور سونے کے اذکار شمار کنندہ اور فضائل کے ساتھ، مصادر سمیت درجہ بند دعائیں، اور رقیہ پڑھنے یا سننے کے لیے۔"],
-    ["🎙️","اپنا حفظ آواز سے دہرائیں","حفظ سے تلاوت کریں اور الفاظ آپ کی آواز کے ساتھ ظاہر ہوں، غلطیوں کی گنتی، اشارے، کئی تربیتی انداز اور دہرائی کا ریکارڈ۔"],
-    ["📻","براہِ راست اسلامی ریڈیو","قاہرہ قرآن ریڈیو اور تراجم، تفسیر، حدیث و سیرت کی براہِ راست نشریات، تلاش، پسندیدہ اور نیند کے ٹائمر کے ساتھ۔"],
-    ["🌙","انبیاء کے قصے","نمبر شدہ مناظر فصحیٰ یا مصری لہجے میں بیان کے ساتھ، مکمل دیکھنے کا انداز، اور ہر قصے کے قرآنی مصادر سورت و آیت کے ساتھ۔"]
+    ["mosque","درست اوقاتِ نماز","اذان کی الٹی گنتی، نمازوں کی نگرانی، چاشت اور رات کے آخری تہائی کے اوقات، ہجری تاریخ اور ہوم اسکرین وِجٹ۔"],
+    ["mushaf","مکمل مصحف اور روزانہ ورد","مکمل متن سورت، جز، حزب اور صفحے کے اشاریے کے ساتھ، بک مارکس، صوتی تلاوت اور مطالعے کے چھ رنگ۔"],
+    ["dua","مستند اذکار و دعائیں","صبح، شام، نماز کے بعد اور سونے کے اذکار شمار کنندہ اور فضائل کے ساتھ، مصادر سمیت درجہ بند دعائیں، اور رقیہ پڑھنے یا سننے کے لیے۔"],
+    ["mic","اپنا حفظ آواز سے دہرائیں","حفظ سے تلاوت کریں اور الفاظ آپ کی آواز کے ساتھ ظاہر ہوں، غلطیوں کی گنتی، اشارے، کئی تربیتی انداز اور دہرائی کا ریکارڈ۔"],
+    ["radio","براہِ راست اسلامی ریڈیو","قاہرہ قرآن ریڈیو اور تراجم، تفسیر، حدیث و سیرت کی براہِ راست نشریات، تلاش، پسندیدہ اور نیند کے ٹائمر کے ساتھ۔"],
+    ["moon","انبیاء کے قصے","نمبر شدہ مناظر فصحیٰ یا مصری لہجے میں بیان کے ساتھ، مکمل دیکھنے کا انداز، اور ہر قصے کے قرآنی مصادر سورت و آیت کے ساتھ۔"]
   ],
   tools_kicker:"روزمرہ اوزار", tools_title:"۱۷ اوزار جو آپ کے دن کے ساتھی ہیں", tools_sub:"قبلہ اور زکوٰۃ سے تجوید اور مسافر موڈ تک — عملی اور مستند اوزار، بغیر کسی خلل اور اشتہار کے۔",
   tools:["اذکار","دعائیں","رقیہ شرعیہ","ڈیجیٹل تسبیح","سمتِ قبلہ","حفظ کی دہرائی","اسماء اللہ الحسنیٰ","زکوٰۃ کیلکولیٹر","اسلامی لائبریری","حج و عمرہ گائیڈز","ہجری تاریخ کنورٹر","قریبی مساجد","مبارکباد و صدقہ کارڈز","وراثت کیلکولیٹر","حلال گائیڈ","ایک منٹ میں تجوید","مسافر موڈ"],
   showcase_kicker:"ایپ کے اندر سے", showcase_title:"پُرسکون انٹرفیس، سکون کے لیے بنایا گیا", showcase_sub:"کسی بھی اسکرین کو فون میں بڑا دیکھنے کے لیے اس پر دبائیں۔",
-  gallery:["ہوم اور اوقاتِ نماز","مصحف","صبح کے اذکار","انبیاء کے قصے","حفظ کی دہرائی","ریڈیو","روزمرہ اوزار","سمتِ قبلہ"],
+  gallery:["مصحف","اوقاتِ نماز","انبیاء کے قصے","زکوٰۃ و حلال","انٹرایکٹو تسبیح"],
   themes_kicker:"ذاتی پسند", themes_title:"پانچ تھیمز — اسی ویب سائٹ پر براہِ راست آزمائیں", themes_sub:"اوپر والی پٹی سے کوئی تھیم منتخب کریں اور پوری ویب سائٹ فوراً بدل جائے گی، بالکل جیسے ایپ آپ کے ہاتھوں میں بدلتی ہے۔",
   theme_names:["زمردی سنہرا","شاہی نیلم","موتی گلابی","مکی فیروزی","سیاہ سنہرا"],
   lang_kicker:"چار زبانیں", lang_title:"تبتيل آپ کی زبان بولتا ہے", lang_sub:"عربی، انگریزی، فرانسیسی اور اردو میں مکمل انٹرفیس، اذکار و دعاؤں کے ترجمہ شدہ معانی کے ساتھ، اور انبیاء کے قصوں کا بیان عربی فصحیٰ و مصری میں۔",
@@ -254,6 +275,13 @@ ur: {
     ["لوگو اور شناخت","تبتيل کا لوگو، آئیکن اور بصری شناخت ایپ کے مالکان کی ملکیت ہیں اور پیشگی اجازت کے بغیر تجارتی طور پر یا سرکاری وابستگی کا تاثر دینے والے انداز میں استعمال نہیں ہو سکتے۔ ایپ کو صدقہ جاریہ کے طور پر بانٹنا ہمیشہ خوش آئند ہے۔"],
     ["اصلاح","اگر آپ کو دستاویز یا مصدر کی نسبت میں کوئی غلطی نظر آئے تو ہمیں اسے درست کر کے خوشی ہوگی؛ صفحے کے آخر میں دیے گئے سرکاری ای میل پر لکھیں اور ہم آپ کے نوٹ کا بغور جائزہ لیں گے۔"]
   ],
-  back_home:"ہوم پر واپس جائیں"
+  apk_btn:"اینڈرائیڈ ایپ ڈاؤن لوڈ کریں (APK)", apk_steps_title:"APK کیسے انسٹال کریں؟ تین آسان مراحل",
+  apk_steps:["اوپر والے سنہرے بٹن سے APK فائل ڈاؤن لوڈ کریں۔","فائل کھولیں اور اگر فون پوچھے تو اس ذریعے سے انسٹال کی اجازت دیں۔","«انسٹال» دبائیں اور تبتيل کھولیں… اللہ قبول فرمائے۔"],
+  scr_next:"اگلی نماز", scr_prayers:["فجر","طلوعِ آفتاب","ظہر","عصر","مغرب","عشاء"], scr_countdown:"اذان میں باقی",
+  scr_mushaf:"مصحف شریف", scr_surah:"سورۃ المزمل", scr_wird:"آج کا ورد",
+  scr_stories:"انبیاء کے قصے", scr_story_names:["قصۂ آدم علیہ السلام","قصۂ نوح علیہ السلام","قصۂ یوسف علیہ السلام","قصۂ موسیٰ علیہ السلام"],
+  scr_zakat:"زکوٰۃ کیلکولیٹر", scr_zakat_due:"واجب زکوٰۃ", scr_halal:"حلال گائیڈ", scr_halal_ok:"حلال ✓",
+  scr_tasbih:"تسبیح", scr_dhikr:"سُبْحَانَ الله", scr_tap:"گنتی کے لیے دائرے کو دبائیں",
+    back_home:"ہوم پر واپس جائیں"
 }
 };

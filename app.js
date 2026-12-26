@@ -1,4 +1,4 @@
-// ===== Tabteel website engine: language, themes, video, content =====
+// ===== Tabteel website engine: language, themes, video, CSS app previews =====
 (function () {
   "use strict";
   var THEMES = [
@@ -8,12 +8,20 @@
     { id: "turquoise", swatch: "linear-gradient(135deg,#0E4D57 55%,#E5C158)" },
     { id: "obsidian",  swatch: "linear-gradient(135deg,#141416 55%,#D4AF37)" }
   ];
-  var GALLERY = [
-    "assets/screens/home-ar.jpg", "assets/screens/mushaf.jpg",
-    "assets/screens/azkar.jpg", "assets/screens/stories.jpg",
-    "assets/screens/hifz.jpg", "assets/screens/radio.jpg",
-    "assets/screens/tools.jpg", "assets/screens/qibla.jpg"
-  ];
+  var LANGS = ["ar", "en", "fr", "ur"];
+  var LANG_LABEL = { ar: "العربية", en: "EN", fr: "FR", ur: "اردو" };
+  // Minimal royal-gold stroke icons (inline SVG, no emoji)
+  var ICONS = {
+    mosque: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v4M14 22c0-6 4.5-9 10-12 5.5 3 10 6 10 12"/><path d="M10 42V24M38 42V24M6 42h36"/><path d="M19 42v-8a5 5 0 0 1 10 0v8"/><path d="M6 24h4M38 24h4M8 18v6M40 18v6"/></svg>',
+    mushaf: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12c-4-3.5-9-5-16-5v30c7 0 12 1.5 16 5 4-3.5 9-5 16-5V7c-7 0-12 1.5-16 5z"/><path d="M24 12v30"/><path d="M13 15c2.5-.3 4.5.2 6 1.2M29 16.2c1.5-1 3.5-1.5 6-1.2"/></svg>',
+    dua: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40c-2-8-1-16 3-22 1.5-2.2 4-1.6 4.5.8L23 26"/><path d="M34 40c2-8 1-16-3-22-1.5-2.2-4-1.6-4.5.8L25 26"/><path d="M14 40h20M24 8l1.2 2.8L28 12l-2.8 1.2L24 16l-1.2-2.8L20 12l2.8-1.2z"/></svg>',
+    mic: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="5" width="10" height="22" rx="5"/><path d="M12 21a12 12 0 0 0 24 0M24 33v8M16 43h16"/></svg>',
+    radio: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="30" r="4"/><path d="M15.5 38.5a12 12 0 0 1 0-17M32.5 21.5a12 12 0 0 1 0 17M11 43a18 18 0 0 1 0-26M37 17a18 18 0 0 1 0 26"/><path d="M24 26V8M24 8l8-3"/></svg>',
+    moon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 30A16 16 0 1 1 18 10a13 13 0 0 0 20 20z"/><path d="M36 8l.9 2.1L39 11l-2.1.9L36 14l-.9-2.1L33 11l2.1-.9z"/></svg>'
+  };
+  var SCREENS = ["mushaf", "prayer", "stories", "zakat", "tasbih"];
+  var tasbihCount = 0, currentScreen = "mushaf";
+
   var lang = localStorage.getItem("tabteel-lang") || "ar";
   if (!TABTEEL_I18N[lang]) lang = "ar";
   var theme = localStorage.getItem("tabteel-theme") || "emerald";
@@ -21,6 +29,53 @@
 
   function t() { return TABTEEL_I18N[lang]; }
   function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* ---------- CSS app previews (no images) ---------- */
+  function screenHTML(kind) {
+    var d = t(), head = '<div class="scr-brand"><img src="assets/logo.svg" alt=""><span>تبتيل</span></div>';
+    if (kind === "prayer") {
+      var times = ["05:12", "06:34", "12:18", "15:42", "18:03", "19:31"];
+      var rows = d.scr_prayers.map(function (p, i) {
+        return '<div class="scr-row' + (i === 4 ? " next" : "") + '"><span>' + esc(p) + '</span><b dir="ltr">' + times[i] + "</b></div>";
+      }).join("");
+      return head + '<div class="scr-card scr-hero-card"><small>' + esc(d.scr_next) + " • " + esc(d.scr_prayers[4]) +
+        '</small><div class="scr-count" dir="ltr">01:24:36</div><small>' + esc(d.scr_countdown) + "</small></div>" +
+        '<div class="scr-card">' + rows + "</div>";
+    }
+    if (kind === "mushaf") {
+      return head + '<div class="scr-card scr-hero-card"><small>' + esc(d.scr_mushaf) + '</small><h4>' + esc(d.scr_surah) + "</h4></div>" +
+        '<div class="scr-card scr-mushaf"><p class="scr-verse">﴿يَا أَيُّهَا الْمُزَّمِّلُ ۝ قُمِ اللَّيْلَ إِلَّا قَلِيلًا ۝ نِصْفَهُ أَوِ انقُصْ مِنْهُ قَلِيلًا ۝ أَوْ زِدْ عَلَيْهِ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</p>' +
+        '<div class="scr-progress"><i style="width:62%"></i></div><small>' + esc(d.scr_wird) + " • 62%</small></div>";
+    }
+    if (kind === "stories") {
+      var rows2 = d.scr_story_names.map(function (n, i) {
+        return '<div class="scr-row"><span><i class="scr-num">' + (i + 1) + "</i>" + esc(n) + '</span><b class="scr-play">▶</b></div>';
+      }).join("");
+      return head + '<div class="scr-card scr-hero-card"><h4>' + esc(d.scr_stories) + "</h4></div>" +
+        '<div class="scr-card">' + rows2 + "</div>";
+    }
+    if (kind === "zakat") {
+      return head + '<div class="scr-card scr-hero-card"><small>' + esc(d.scr_zakat) + '</small><div class="scr-count" dir="ltr">2.5%</div><small>' +
+        esc(d.scr_zakat_due) + '</small><h4 dir="ltr">1,250</h4></div>' +
+        '<div class="scr-card"><div class="scr-row"><span>' + esc(d.scr_halal) + '</span><b class="scr-ok">' + esc(d.scr_halal_ok) + "</b></div>" +
+        '<div class="scr-row"><span>E100</span><b class="scr-ok">' + esc(d.scr_halal_ok) + "</b></div>" +
+        '<div class="scr-row"><span>E471</span><b>؟</b></div></div>';
+    }
+    return head + '<div class="scr-card scr-hero-card"><small>' + esc(d.scr_tasbih) + '</small><h4 class="scr-dhikr">' + esc(d.scr_dhikr) + "</h4></div>" +
+      '<button type="button" class="tasbih-btn" id="tasbihBtn" aria-label="tasbih"><span id="tasbihCount">' + tasbihCount + "</span></button>" +
+      '<p class="scr-tap">' + esc(d.scr_tap) + " • 33</p>";
+  }
+  function renderScreens() {
+    var hero = el("heroScreen"); if (hero) hero.innerHTML = screenHTML("prayer");
+    var show = el("showcaseScreen"); if (show) show.innerHTML = screenHTML(currentScreen);
+    var btn = el("tasbihBtn");
+    if (btn) btn.addEventListener("click", function () {
+      tasbihCount = tasbihCount >= 33 ? 0 : tasbihCount + 1;
+      el("tasbihCount").textContent = tasbihCount;
+      btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+    });
+  }
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", theme);
@@ -29,15 +84,12 @@
       b.classList.toggle("active", b.dataset.theme === theme);
     });
   }
-
   function buildThemeBar() {
-    var bar = el("themeBar");
-    if (!bar) return;
+    var bar = el("themeBar"); if (!bar) return;
     bar.innerHTML = "";
     THEMES.forEach(function (th, i) {
       var b = document.createElement("button");
-      b.className = "theme-dot";
-      b.dataset.theme = th.id;
+      b.className = "theme-dot"; b.dataset.theme = th.id;
       b.innerHTML = '<i style="background:' + th.swatch + '"></i><span></span>';
       b.querySelector("span").textContent = t().theme_names[i];
       b.addEventListener("click", function () { theme = th.id; applyTheme(); });
@@ -68,43 +120,38 @@
       var d = document.createElement("article");
       d.className = "card reveal in";
       d.innerHTML = '<div class="icon"></div><h3></h3><p></p>';
-      d.querySelector(".icon").textContent = f[0];
+      d.querySelector(".icon").innerHTML = ICONS[f[0]] || ICONS.moon;
       d.querySelector("h3").textContent = f[1];
       d.querySelector("p").textContent = f[2];
       g.appendChild(d);
     });
   }
-
   function buildTools() {
     var g = el("toolsGrid"); if (!g) return;
     g.innerHTML = "";
     t().tools.forEach(function (name) {
       var d = document.createElement("div");
-      d.className = "tool";
-      d.innerHTML = "<i></i><span></span>";
+      d.className = "tool"; d.innerHTML = "<i></i><span></span>";
       d.querySelector("span").textContent = name;
       g.appendChild(d);
     });
   }
-
   function buildGallery() {
     var g = el("thumbs"); if (!g) return;
     g.innerHTML = "";
-    GALLERY.forEach(function (src, i) {
+    SCREENS.forEach(function (kind, i) {
       var b = document.createElement("button");
-      b.className = "thumb" + (i === 0 ? " active" : "");
-      b.innerHTML = '<img loading="lazy" alt=""><span></span>';
-      b.querySelector("img").src = src;
-      b.querySelector("span").textContent = t().gallery[i] || "";
+      b.className = "thumb" + (kind === currentScreen ? " active" : "");
+      b.innerHTML = '<span class="thumb-art art-' + kind + '"></span><span class="thumb-label"></span>';
+      b.querySelector(".thumb-label").textContent = t().gallery[i] || "";
       b.addEventListener("click", function () {
-        el("showcaseScreen").src = src;
+        currentScreen = kind; renderScreens();
         g.querySelectorAll(".thumb").forEach(function (x) { x.classList.remove("active"); });
         b.classList.add("active");
       });
       g.appendChild(b);
     });
   }
-
   function buildFaq() {
     var g = el("faqList"); if (!g) return;
     g.innerHTML = "";
@@ -128,10 +175,20 @@
     else { a.href = "#download"; a.setAttribute("aria-disabled", "true"); }
     return a;
   }
-
   function buildDownload() {
     var row = el("storeRow"); if (!row) return;
     var c = TABTEEL_CONFIG;
+    var primary = el("apkPrimary");
+    if (primary) {
+      primary.innerHTML = "";
+      var a = document.createElement("a");
+      a.className = "btn btn-apk";
+      a.innerHTML = '<span class="apk-glyph">⬇</span><span></span>';
+      a.querySelector("span:last-child").textContent = c.apkDownloadUrl ? t().apk_btn : t().apk_btn + " — " + t().apk_soon;
+      if (c.apkDownloadUrl) { a.href = c.apkDownloadUrl; a.setAttribute("download", ""); }
+      else { a.href = "#download"; a.classList.add("soon"); }
+      primary.appendChild(a);
+    }
     row.innerHTML = "";
     row.appendChild(storeButton("▶", "Google Play",
       c.showGooglePlayLive ? t().play_live : t().play_soon,
@@ -139,9 +196,13 @@
     row.appendChild(storeButton("", "App Store",
       c.showAppStoreLive ? t().store_live : t().store_soon,
       c.appStoreUrl, c.showAppStoreLive && !!c.appStoreUrl));
-    row.appendChild(storeButton("⬇", "Android APK",
-      c.apkDownloadUrl ? t().apk_live : t().apk_soon,
-      c.apkDownloadUrl, !!c.apkDownloadUrl));
+    var steps = el("apkStepsList");
+    if (steps) {
+      steps.innerHTML = "";
+      t().apk_steps.forEach(function (s) {
+        var li = document.createElement("li"); li.textContent = s; steps.appendChild(li);
+      });
+    }
     el("versionNote").textContent = t().version + " " + c.apkVersion + " • " + t().hero_badge;
   }
 
@@ -158,10 +219,8 @@
       v.hidden = true; poster.hidden = false;
     }
   }
-
   function buildLegal() {
-    var page = document.body.dataset.page;
-    var g = el("legalSections");
+    var page = document.body.dataset.page, g = el("legalSections");
     if (!page || !g) return;
     document.title = t()[page + "_title"] + " | تبتيل - Tabteel";
     g.innerHTML = "";
@@ -173,14 +232,11 @@
     var m = el("legalMail");
     if (m) { m.textContent = TABTEEL_CONFIG.contactEmail; m.href = "mailto:" + TABTEEL_CONFIG.contactEmail; }
   }
-
   function applyFooter() {
     var m = el("footerMail");
     if (m) { m.textContent = TABTEEL_CONFIG.contactEmail; m.href = "mailto:" + TABTEEL_CONFIG.contactEmail; }
     var wrap = el("footerFbWrap"), fb = el("footerFb");
-    if (wrap && fb && TABTEEL_CONFIG.facebookPageUrl) {
-      fb.href = TABTEEL_CONFIG.facebookPageUrl; wrap.hidden = false;
-    }
+    if (wrap && fb && TABTEEL_CONFIG.facebookPageUrl) { fb.href = TABTEEL_CONFIG.facebookPageUrl; wrap.hidden = false; }
     var y = el("year"); if (y) y.textContent = new Date().getFullYear();
   }
 
@@ -191,16 +247,22 @@
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
-    var hero = el("heroScreen");
-    if (hero) hero.src = "assets/screens/home-" + lang + ".jpg";
+    var cyc = el("langCycle");
+    if (cyc) cyc.textContent = LANG_LABEL[lang];
     applyStaticText();
     buildThemeBar();
     buildFeatures(); buildTools(); buildGallery(); buildFaq();
     buildDownload(); applyVideo(); buildLegal(); applyFooter();
+    renderScreens();
   }
 
   document.querySelectorAll(".lang-switch button").forEach(function (b) {
     b.addEventListener("click", function () { lang = b.dataset.lang; applyLanguage(); });
+  });
+  var cycBtn = el("langCycle");
+  if (cycBtn) cycBtn.addEventListener("click", function () {
+    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+    applyLanguage();
   });
   var burger = el("burger"), nav = el("mainNav");
   if (burger && nav) burger.addEventListener("click", function () { nav.classList.toggle("open"); });
