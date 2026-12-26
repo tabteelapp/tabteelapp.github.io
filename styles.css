@@ -339,3 +339,7 @@ img,svg,video{max-width:100%}
   .tools-grid{grid-template-columns:repeat(2,1fr);margin-top:26px}
   .tool{padding:13px 12px;font-size:.9rem;gap:9px;border-radius:14px}
 }
+
+/* ===== v7: crop out phone status bar from screenshot banners/cards ===== */
+.tools-banner img{object-position:50% 16%}
+.card-shot .shot img{object-position:50% 18%}
