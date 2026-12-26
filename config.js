@@ -5,7 +5,7 @@
 const TABTEEL_CONFIG = {
   // رابط التحميل المباشر لملف Android APK (من GitHub Releases)
   // اتركه فارغًا "" لإظهار زر «قريبًا» بدل رابط التحميل.
-  apkDownloadUrl: "",
+  apkDownloadUrl: "https://github.com/tabteelapp/tabteelapp.github.io/releases/download/v1.0.0/Tabteel-Android-Offline-Story-Scenes.apk",
   apkVersion: "1.0.0",
 
   // رابط صفحة التطبيق على Google Play
