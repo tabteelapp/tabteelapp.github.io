@@ -464,3 +464,10 @@ img,svg,video{max-width:100%}
 
 /* ===== v24: remove black status strip entirely ===== */
 .phone img{transform:scale(1.095)}
+
+/* ===== v26: realistic phone restored, clean crop, animated colors inside ===== */
+.phone{overflow:visible}
+.phone img{transform:none;object-fit:cover;object-position:50% 100%}
+.phone::before{top:19px;width:72px;height:19px;border-radius:999px;z-index:4}
+.color-chip{bottom:26px}
+.color-dots{bottom:62px}
