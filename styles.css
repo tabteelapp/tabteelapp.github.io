@@ -461,3 +461,6 @@ img,svg,video{max-width:100%}
 /* ===== v23: precise status-bar crop on big phones ===== */
 .phone{overflow:hidden}
 .phone img{transform:scale(1.055);transform-origin:50% 100%}
+
+/* ===== v24: remove black status strip entirely ===== */
+.phone img{transform:scale(1.095)}
