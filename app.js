@@ -17,6 +17,18 @@
     dua: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40c-2-8-1-16 3-22 1.5-2.2 4-1.6 4.5.8L23 26"/><path d="M34 40c2-8 1-16-3-22-1.5-2.2-4-1.6-4.5.8L25 26"/><path d="M14 40h20M24 8l1.2 2.8L28 12l-2.8 1.2L24 16l-1.2-2.8L20 12l2.8-1.2z"/></svg>',
     mic: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="5" width="10" height="22" rx="5"/><path d="M12 21a12 12 0 0 0 24 0M24 33v8M16 43h16"/></svg>',
     radio: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="30" r="4"/><path d="M15.5 38.5a12 12 0 0 1 0-17M32.5 21.5a12 12 0 0 1 0 17M11 43a18 18 0 0 1 0-26M37 17a18 18 0 0 1 0 26"/><path d="M24 26V8M24 8l8-3"/></svg>',
+    tasbih: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7.5" stroke-dasharray="2.5 2.8"/><circle cx="12" cy="21" r="1.4" fill="currentColor"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 5.3L20 9l-4.2 3.9L17 18.5 12 15.7 7 18.5l1.2-5.6L4 9l5.8-.7z"/></svg>',
+    calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01" stroke-linecap="round" stroke-width="2.2"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h13a1 1 0 011 1v14a1 1 0 01-1 1H5z"/><path d="M5 4v16M9 8h6"/></svg>',
+    kaaba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>',
+    scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M6 20h12M12 6H5m7 0h7M5 6l-2.5 6a3.5 3.5 0 007 0L7 6M19 6l-2.5 6a3.5 3.5 0 007 0L21 6"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    tajweed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18V7a2 2 0 012-2h13v13H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h13"/></svg>',
+    plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l18-7-5 16-4-6-6 2 2-5z"/></svg>',
     moon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 30A16 16 0 1 1 18 10a13 13 0 0 0 20 20z"/><path d="M36 8l.9 2.1L39 11l-2.1.9L36 14l-.9-2.1L33 11l2.1-.9z"/></svg>'
   };
   var SCREENS = ["assets/home-ar.jpg","assets/mushaf.jpg","assets/azkar.jpg","assets/stories.jpg","assets/hifz.jpg","assets/radio.jpg"];
@@ -128,13 +140,12 @@
   function buildTools() {
     var g = el("toolsGrid"); if (!g) return;
     g.innerHTML = "";
-    var rowY = [23, 37, 51, 65, 79];
+    var toolIcons = ["dua","dua","moon","tasbih","compass","mic","star","calc","book","kaaba","calendar","mosque","card","scale","shield","tajweed","plane"];
     t().tools.forEach(function (name, i) {
       var d = document.createElement("div");
       d.className = "tool tool-card";
-      d.innerHTML = '<span class="tool-img"></span><span class="tool-name"></span>';
-      var col = 3 - (i % 4), row = Math.floor(i / 4);
-      d.querySelector(".tool-img").style.backgroundPosition = (col / 3 * 100) + "% " + rowY[row] + "%";
+      d.innerHTML = '<span class="tool-icon"></span><span class="tool-name"></span>';
+      d.querySelector(".tool-icon").innerHTML = ICONS[toolIcons[i]] || ICONS.star;
       d.querySelector(".tool-name").textContent = name;
       g.appendChild(d);
     });
