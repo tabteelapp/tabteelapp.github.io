@@ -190,13 +190,38 @@
       b.querySelector("img").src = kind;
       b.querySelector(".thumb-label").textContent = t().gallery[i] || "";
       b.addEventListener("click", function () {
-        currentScreen = kind; el("showcaseScreen").src = kind;
+        currentScreen = kind; el("showcaseScreen").src = kind; cycleMushafColors();
         g.querySelectorAll(".thumb").forEach(function (x) { x.classList.remove("active"); });
         b.classList.add("active");
       });
       g.appendChild(b);
     });
   }
+
+  var MUSHAF_FILTERS = [
+    "invert(0.92) sepia(0.35) hue-rotate(-12deg) brightness(1.02)",
+    "hue-rotate(78deg) saturate(1.5) brightness(1.12)",
+    "hue-rotate(185deg) saturate(1.6) brightness(1.15)",
+    "hue-rotate(292deg) saturate(1.35) brightness(1.12)",
+    "hue-rotate(138deg) saturate(1.55) brightness(1.14)",
+    "none"];
+  var colorTimer = null, colorIdx = 5;
+  function cycleMushafColors() {
+    clearInterval(colorTimer);
+    var img = el("showcaseScreen"), chip = el("colorChip"), dots = el("colorDots");
+    if (!img || !chip) return;
+    if (currentScreen !== "assets/mushaf.jpg") { chip.style.display = "none"; dots.style.display = "none"; img.style.filter = "none"; return; }
+    chip.style.display = ""; dots.style.display = "";
+    dots.innerHTML = MUSHAF_FILTERS.map(function () { return "<i></i>"; }).join("");
+    function apply() {
+      img.style.filter = MUSHAF_FILTERS[colorIdx];
+      chip.textContent = t().mushaf_colors[colorIdx];
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === colorIdx ? "on" : ""; });
+    }
+    apply();
+    colorTimer = setInterval(function () { colorIdx = (colorIdx + 1) % MUSHAF_FILTERS.length; apply(); }, 2400);
+  }
+
   function buildFaq() {
     var g = el("faqList"); if (!g) return;
     g.innerHTML = "";
@@ -296,7 +321,7 @@
     if (cyc) cyc.textContent = LANG_LABEL[lang];
     applyStaticText();
     buildThemeBar();
-    buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); buildFaq();
+    buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); cycleMushafColors(); buildFaq();
     buildDownload(); applyVideo(); buildLegal(); applyFooter();
     renderScreens();
   }
