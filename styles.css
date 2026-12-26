@@ -298,3 +298,18 @@ img,svg,video{max-width:100%}
 .btn-apk{flex-wrap:nowrap;text-align:center}
 @media(max-width:640px){.btn-apk{font-size:1rem;padding:16px 20px}}
 .store-btn .glyph svg{width:24px;height:24px;display:block}
+
+/* ===== v4: real screenshots + tighter mobile cards ===== */
+.thumbs{grid-template-columns:repeat(3,1fr)}
+.thumb img{aspect-ratio:9/16;object-fit:cover;width:100%;border-radius:14px 14px 0 0}
+.thumb-label{padding:10px 6px 12px}
+@media(max-width:640px){
+  .card{padding:22px 20px}
+  .card .icon{width:52px;height:52px;border-radius:15px;margin-bottom:13px}
+  .card .icon svg{width:28px;height:28px}
+  .card h3{font-size:1.13rem}
+  .grid-3{gap:14px;margin-top:34px}
+  section{padding:54px 0}
+  .tools-grid{gap:10px}
+  .tool{padding:12px 14px;font-size:.94rem}
+}

@@ -19,8 +19,8 @@
     radio: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="30" r="4"/><path d="M15.5 38.5a12 12 0 0 1 0-17M32.5 21.5a12 12 0 0 1 0 17M11 43a18 18 0 0 1 0-26M37 17a18 18 0 0 1 0 26"/><path d="M24 26V8M24 8l8-3"/></svg>',
     moon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 30A16 16 0 1 1 18 10a13 13 0 0 0 20 20z"/><path d="M36 8l.9 2.1L39 11l-2.1.9L36 14l-.9-2.1L33 11l2.1-.9z"/></svg>'
   };
-  var SCREENS = ["mushaf", "prayer", "stories", "zakat", "tasbih"];
-  var tasbihCount = 0, currentScreen = "mushaf";
+  var SCREENS = ["assets/home-ar.jpg","assets/mushaf.jpg","assets/azkar.jpg","assets/stories.jpg","assets/hifz.jpg","assets/radio.jpg"];
+  var tasbihCount = 0, currentScreen = SCREENS[1];
 
   var lang = localStorage.getItem("tabteel-lang") || "ar";
   if (!TABTEEL_I18N[lang]) lang = "ar";
@@ -67,14 +67,8 @@
       '<p class="scr-tap">' + esc(d.scr_tap) + " • 33</p>";
   }
   function renderScreens() {
-    var hero = el("heroScreen"); if (hero) hero.innerHTML = screenHTML("prayer");
-    var show = el("showcaseScreen"); if (show) show.innerHTML = screenHTML(currentScreen);
-    var btn = el("tasbihBtn");
-    if (btn) btn.addEventListener("click", function () {
-      tasbihCount = tasbihCount >= 33 ? 0 : tasbihCount + 1;
-      el("tasbihCount").textContent = tasbihCount;
-      btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
-    });
+    var hero = el("heroScreen");
+    if (hero) hero.src = "assets/home-" + lang + ".jpg";
   }
 
   function applyTheme() {
@@ -142,10 +136,11 @@
     SCREENS.forEach(function (kind, i) {
       var b = document.createElement("button");
       b.className = "thumb" + (kind === currentScreen ? " active" : "");
-      b.innerHTML = '<span class="thumb-art art-' + kind + '"></span><span class="thumb-label"></span>';
+      b.innerHTML = '<img loading="lazy" alt=""><span class="thumb-label"></span>';
+      b.querySelector("img").src = kind;
       b.querySelector(".thumb-label").textContent = t().gallery[i] || "";
       b.addEventListener("click", function () {
-        currentScreen = kind; renderScreens();
+        currentScreen = kind; el("showcaseScreen").src = kind;
         g.querySelectorAll(".thumb").forEach(function (x) { x.classList.remove("active"); });
         b.classList.add("active");
       });
