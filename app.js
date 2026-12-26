@@ -202,7 +202,7 @@
       b.className = "thumb" + (kind === currentScreen ? " active" : "");
       b.innerHTML = '<span class="mini-phone"><img loading="lazy" alt=""></span>';
       b.querySelector("img").src = kind;
-      b.querySelector(".thumb-label").textContent = t().gallery[i] || "";
+      var tl = b.querySelector(".thumb-label"); if (tl) tl.textContent = t().gallery[i] || "";
       b.addEventListener("click", function () {
         currentScreen = kind; el("showcaseScreen").src = kind; cycleMushafColors();
         g.querySelectorAll(".thumb").forEach(function (x) { x.classList.remove("active"); });
