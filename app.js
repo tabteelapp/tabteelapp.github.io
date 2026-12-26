@@ -127,10 +127,14 @@
   function buildTools() {
     var g = el("toolsGrid"); if (!g) return;
     g.innerHTML = "";
-    t().tools.forEach(function (name) {
+    var rowY = [23, 37, 51, 65, 79];
+    t().tools.forEach(function (name, i) {
       var d = document.createElement("div");
-      d.className = "tool"; d.innerHTML = "<i></i><span></span>";
-      d.querySelector("span").textContent = name;
+      d.className = "tool tool-card";
+      d.innerHTML = '<span class="tool-img"></span><span class="tool-name"></span>';
+      var col = 3 - (i % 4), row = Math.floor(i / 4);
+      d.querySelector(".tool-img").style.backgroundPosition = (col / 3 * 100) + "% " + rowY[row] + "%";
+      d.querySelector(".tool-name").textContent = name;
       g.appendChild(d);
     });
   }

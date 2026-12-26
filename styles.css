@@ -343,3 +343,14 @@ img,svg,video{max-width:100%}
 /* ===== v7: crop out phone status bar from screenshot banners/cards ===== */
 .tools-banner img{object-position:50% 16%}
 .card-shot .shot img{object-position:50% 18%}
+
+/* ===== v8: tool cards cropped from the app's own tools screen ===== */
+.tools-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tool-card{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;text-align:center}
+.tool-img{display:block;height:104px;background-image:url("assets/tools.jpg");background-size:430% auto;background-repeat:no-repeat}
+.tool-name{display:block;padding:11px 8px 13px;font-weight:800}
+@media(max-width:640px){
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .tool-img{height:96px}
+  .tool-name{font-size:.92rem;padding:10px 6px 12px}
+}
