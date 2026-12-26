@@ -393,3 +393,14 @@ img,svg,video{max-width:100%}
 .tool-icon svg{width:25px;height:25px}
 .tool-name{padding:0;font-size:.98rem;line-height:1.45}
 @media(max-width:640px){.tool-card{padding:13px 12px;gap:10px}.tool-icon{width:42px;height:42px}.tool-name{font-size:.9rem}}
+
+/* ===== v15: equal tool boxes + cleaner banner crop ===== */
+.tools-grid{grid-auto-rows:1fr;align-items:stretch}
+.tool-card{height:100%}
+.tools-banner img{object-position:50% 9%}
+@media(max-width:640px){
+  .tools-banner img{height:238px}
+  .tool-name{font-size:.86rem}
+  .tool-icon{width:40px;height:40px;border-radius:12px}
+  .tool-icon svg{width:22px;height:22px}
+}
