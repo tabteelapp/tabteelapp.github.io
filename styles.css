@@ -354,3 +354,7 @@ img,svg,video{max-width:100%}
   .tool-img{height:96px}
   .tool-name{font-size:.92rem;padding:10px 6px 12px}
 }
+
+/* ===== v9: clean gallery crops, no status bar ===== */
+.thumb img{object-position:50% 26%}
+.thumb-label{font-size:.86rem;line-height:1.5;padding:9px 4px 11px}
