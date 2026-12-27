@@ -157,6 +157,18 @@
     var g = el("toolsGrid"); if (!g) return;
     g.innerHTML = "";
     var toolIcons = ["dua","dua","moon","tasbih","compass","mic","star","calc","book","kaaba","calendar","mosque","card","scale","shield","tajweed","plane"];
+    var show = el("toolsShowcase");
+    if (show) {
+      show.innerHTML = "";
+      t().tools.slice(0, 8).forEach(function (name, i) {
+        var c = document.createElement("div");
+        c.className = "showcase-cell";
+        c.innerHTML = '<span class="showcase-icon"></span><span class="showcase-name"></span>';
+        c.querySelector(".showcase-icon").innerHTML = ICONS[toolIcons[i]] || ICONS.star;
+        c.querySelector(".showcase-name").textContent = name;
+        show.appendChild(c);
+      });
+    }
     t().tools.forEach(function (name, i) {
       var d = document.createElement("div");
       d.className = "tool tool-card";
@@ -341,7 +353,7 @@
     if (cyc) cyc.textContent = LANG_LABEL[lang];
     applyStaticText();
     buildThemeBar();
-    buildFeatures(); buildTools(); if (el("toolsBanner")) el("toolsBanner").src = (window.TOOLS_BANNER && window.TOOLS_BANNER[lang]) || "assets/tools.jpg"; buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
+    buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
     buildDownload(); applyVideo(); buildLegal(); applyFooter();
     renderScreens();
   }
