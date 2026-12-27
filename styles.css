@@ -491,3 +491,7 @@ img,svg,video{max-width:100%}
 .lc-name{font-weight:900;font-size:1.45rem}
 .lc-sub{font-size:.85rem;opacity:.65;letter-spacing:.08em;text-transform:uppercase}
 @media(min-width:760px){.lang-cards{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== v36: official domain in footer ===== */
+.footer-domain{margin:0 0 8px;font-weight:900;font-size:1.05rem}
+.footer-domain a{color:var(--gold);text-decoration:none;letter-spacing:.02em}
