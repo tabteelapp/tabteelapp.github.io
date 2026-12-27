@@ -169,7 +169,8 @@
         show.appendChild(c);
       });
     }
-    t().tools.forEach(function (name, i) {
+    t().tools.slice(8).forEach(function (name, j) {
+      var i = j + 8;
       var d = document.createElement("div");
       d.className = "tool tool-card";
       d.innerHTML = '<span class="tool-icon"></span><span class="tool-name"></span>';
@@ -341,6 +342,12 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
+    var TITLES = {ar:"تبتيل - Tabteel | رفيقك الإسلامي الشامل", en:"Tabteel | Your Complete Islamic Companion",
+      fr:"Tabteel | Votre compagnon islamique complet", ur:"تبتیل - Tabteel | آپ کا جامع اسلامی ساتھی"};
+    if (!document.body.dataset.page) document.title = TITLES[lang];
+    document.querySelectorAll(".brand-name").forEach(function (n) {
+      n.textContent = (lang === "ar" || lang === "ur") ? "تبتيل" : "Tabteel";
+    });
     document.documentElement.dir = t().dir;
     localStorage.setItem("tabteel-lang", lang);
     document.querySelectorAll("[data-setlang]").forEach(function (b) {
