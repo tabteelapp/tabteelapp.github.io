@@ -495,3 +495,6 @@ img,svg,video{max-width:100%}
 /* ===== v36: official domain in footer ===== */
 .footer-domain{margin:0 0 8px;font-weight:900;font-size:1.05rem}
 .footer-domain a{color:var(--gold);text-decoration:none;letter-spacing:.02em}
+
+/* ===== v39: verse ornaments always inward ===== */
+.verse{direction:rtl;unicode-bidi:isolate}
