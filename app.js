@@ -314,6 +314,7 @@
     if (url) {
       if (v.getAttribute("src") !== url) { v.src = url; v.load(); }
       v.hidden = false; poster.hidden = true;
+      if (window.VIDEO_COVERS && window.VIDEO_COVERS[lang]) v.poster = window.VIDEO_COVERS[lang];
     } else {
       v.removeAttribute("src"); v.load();
       v.hidden = true; poster.hidden = false;
