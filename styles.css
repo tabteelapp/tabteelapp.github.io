@@ -586,3 +586,8 @@ img,svg,video{max-width:100%}
   .float-chip.chip-2{top:auto;bottom:-28px;left:50%;right:auto;inset-inline-end:auto;
     transform:translateX(-50%);animation:none;white-space:nowrap}
 }
+
+/* ===== v56: chip-2 truly centered (logical inset was overriding left in RTL) ===== */
+@media(min-width:641px){
+  .float-chip.chip-2{left:50%;right:auto;inset-inline-start:auto;inset-inline-end:unset;transform:translateX(-50%)}
+}

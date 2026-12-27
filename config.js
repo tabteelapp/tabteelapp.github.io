@@ -19,7 +19,7 @@ const TABTEEL_CONFIG = {
   showAppStoreLive: false,
 
   // رابط صفحة فيسبوك «تبتيل - Tabteel» (اتركه فارغًا لإخفاء الرابط)
-  facebookPageUrl: "https://www.facebook.com/share/1FjQZ1uFrt/",
+  facebookPageUrl: "https://www.facebook.com/tabteelapp",
 
   // بريد التواصل الرسمي
   contactEmail: "contact@tabteelapp.com",
