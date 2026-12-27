@@ -89,11 +89,14 @@
       "hue-rotate(152deg) saturate(0.75) brightness(1.05)",
       "hue-rotate(24deg) saturate(1.2)", "saturate(0.22) brightness(0.72)"];
     function applyHero() {
-      if (lang === "ar" && window.THEME_SCREEN_IMGS) {
-        hero.src = window.THEME_SCREEN_IMGS[heroIdx]; hero.style.filter = "none";
-      } else {
-        hero.src = screensForLang()[0]; hero.style.filter = THEME_FILTERS[heroIdx];
-      }
+      document.querySelectorAll(".hero-img").forEach(function (img) {
+        var idx = (heroIdx + parseInt(img.dataset.slot || "0", 10)) % 5;
+        if (lang === "ar" && window.THEME_SCREEN_IMGS) {
+          img.src = window.THEME_SCREEN_IMGS[idx]; img.style.filter = "none";
+        } else {
+          img.src = screensForLang()[0]; img.style.filter = THEME_FILTERS[idx];
+        }
+      });
     }
     applyHero();
     heroTimer = setInterval(function () { heroIdx = (heroIdx + 1) % 5; applyHero(); }, 3000);

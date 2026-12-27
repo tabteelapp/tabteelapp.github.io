@@ -594,3 +594,19 @@ img,svg,video{max-width:100%}
 
 /* ===== v57: floating badges desktop only ===== */
 @media(max-width:900px){.float-chip{display:none!important}}
+
+/* ===== v59: hero trio phones, themes rotate ===== */
+.hero-trio{position:relative;display:flex;align-items:center;justify-content:center;perspective:1200px;padding:26px 0 34px}
+.hero-trio .phone.main{width:min(272px,58vw);z-index:3;position:relative}
+.hero-trio .phone.side{width:min(208px,44vw);z-index:1;opacity:.96}
+.hero-trio .side-r{transform:rotateY(-24deg) rotateZ(3deg) translateX(38px);margin-inline-end:-70px}
+.hero-trio .side-l{transform:rotateY(24deg) rotateZ(-3deg) translateX(-38px);margin-inline-start:-70px}
+[dir="ltr"] .hero-trio .side-r{transform:rotateY(24deg) rotateZ(-3deg) translateX(-38px)}
+[dir="ltr"] .hero-trio .side-l{transform:rotateY(-24deg) rotateZ(3deg) translateX(38px)}
+.hero-trio .hero-img{transition:opacity .6s ease}
+@media(max-width:640px){
+  .hero-trio .phone.main{width:min(216px,52vw)}
+  .hero-trio .phone.side{width:min(160px,40vw)}
+  .hero-trio .side-r{margin-inline-end:-58px}
+  .hero-trio .side-l{margin-inline-start:-58px}
+}
