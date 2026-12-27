@@ -507,3 +507,17 @@ img,svg,video{max-width:100%}
 
 /* ===== v43: verse centered under text ===== */
 .verse,.verse-ref,[dir="ltr"] .verse,[dir="ltr"] .verse-ref{text-align:center}
+
+/* ===== v44: one unified creative backdrop for all feature phones ===== */
+.card-shot .shot{
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, color-mix(in srgb,var(--gold) 22%,transparent), transparent 70%),
+    radial-gradient(circle at 18% 12%, color-mix(in srgb,var(--gold) 10%,transparent), transparent 42%),
+    linear-gradient(165deg, color-mix(in srgb,var(--bg-2) 92%,#000), color-mix(in srgb,var(--bg) 96%,#000));
+}
+.card-shot .shot::before{
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb,var(--gold) 7%,transparent) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb,var(--gold) 7%,transparent) 0 1px, transparent 1px 26px);
+  filter:none;transform:none;inset:0;opacity:1;
+}
