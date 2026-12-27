@@ -27,9 +27,9 @@ const TABTEEL_CONFIG = {
   // روابط MP4 مباشرة من Hugging Face لكل لغة.
   // اترك أي لغة فارغة "" وسيظهر مكانها ملصق أنيق «الفيديو التعريفي قريبًا».
   videos: {
-    ar: "", // العربية
-    en: "", // English
-    fr: "", // Français
-    ur: ""  // اردو
+    ar: "https://huggingface.co/datasets/tabteel/tabteel-story-audio/resolve/main/promo/tabteel-promo-ar.mp4", // العربية
+    en: "https://huggingface.co/datasets/tabteel/tabteel-story-audio/resolve/main/promo/tabteel-promo-en.mp4", // English
+    fr: "https://huggingface.co/datasets/tabteel/tabteel-story-audio/resolve/main/promo/tabteel-promo-fr.mp4", // Français
+    ur: "https://huggingface.co/datasets/tabteel/tabteel-story-audio/resolve/main/promo/tabteel-promo-ur.mp4"  // اردو
   }
 };
