@@ -22,7 +22,7 @@ const TABTEEL_CONFIG = {
   facebookPageUrl: "",
 
   // بريد التواصل الرسمي
-  contactEmail: "tabteelofficial@gmail.com",
+  contactEmail: "contact@tabteelapp.com",
 
   // روابط MP4 مباشرة من Hugging Face لكل لغة.
   // اترك أي لغة فارغة "" وسيظهر مكانها ملصق أنيق «الفيديو التعريفي قريبًا».
