@@ -84,18 +84,19 @@
     var hero = el("heroScreen"), chip = el("heroChip");
     if (!hero) return;
     clearInterval(heroTimer);
-    if (lang !== "ar" || !window.THEME_SCREEN_IMGS) {
-      hero.src = "assets/home-" + lang + ".jpg";
-      if (chip) chip.style.display = "none";
-      return;
-    }
-    if (chip) chip.style.display = "";
+    if (chip) chip.style.display = "none";
+    var THEME_FILTERS = ["none", "hue-rotate(58deg) saturate(1.15)",
+      "hue-rotate(152deg) saturate(0.75) brightness(1.05)",
+      "hue-rotate(24deg) saturate(1.2)", "saturate(0.22) brightness(0.72)"];
     function applyHero() {
-      hero.src = window.THEME_SCREEN_IMGS[heroIdx];
-      if (chip) chip.textContent = t().theme_names[heroIdx];
+      if (lang === "ar" && window.THEME_SCREEN_IMGS) {
+        hero.src = window.THEME_SCREEN_IMGS[heroIdx]; hero.style.filter = "none";
+      } else {
+        hero.src = screensForLang()[0]; hero.style.filter = THEME_FILTERS[heroIdx];
+      }
     }
     applyHero();
-    heroTimer = setInterval(function () { heroIdx = (heroIdx + 1) % window.THEME_SCREEN_IMGS.length; applyHero(); }, 3000);
+    heroTimer = setInterval(function () { heroIdx = (heroIdx + 1) % 5; applyHero(); }, 3000);
   }
 
   function applyTheme() {
