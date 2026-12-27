@@ -591,3 +591,6 @@ img,svg,video{max-width:100%}
 @media(min-width:641px){
   .float-chip.chip-2{left:50%;right:auto;inset-inline-start:auto;inset-inline-end:unset;transform:translateX(-50%)}
 }
+
+/* ===== v57: floating badges desktop only ===== */
+@media(max-width:900px){.float-chip{display:none!important}}
