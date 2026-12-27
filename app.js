@@ -333,7 +333,7 @@
     if (cyc) cyc.textContent = LANG_LABEL[lang];
     applyStaticText();
     buildThemeBar();
-    buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
+    buildFeatures(); buildTools(); if (el("toolsBanner")) el("toolsBanner").src = (window.TOOLS_BANNER && window.TOOLS_BANNER[lang]) || "assets/tools.jpg"; buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
     buildDownload(); applyVideo(); buildLegal(); applyFooter();
     renderScreens();
   }
