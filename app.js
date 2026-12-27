@@ -222,8 +222,15 @@
     if (currentScreenIdx !== 1) { chip.style.display = "none"; dots.style.display = "none"; img.style.filter = "none"; return; }
     chip.style.display = ""; dots.style.display = "";
     dots.innerHTML = MUSHAF_FILTERS.map(function () { return "<i></i>"; }).join("");
+    var CSS_FILTERS = ["none",
+      "invert(0.88) sepia(0.65) hue-rotate(72deg) saturate(2.1) brightness(0.72)",
+      "invert(0.88) sepia(0.65) hue-rotate(182deg) saturate(2.2) brightness(0.74)",
+      "invert(0.88) sepia(0.6) hue-rotate(298deg) saturate(1.8) brightness(0.74)",
+      "invert(0.88) sepia(0.65) hue-rotate(138deg) saturate(2.1) brightness(0.74)",
+      "invert(0.93) sepia(0.25) brightness(0.88)"];
     function apply() {
-      img.src = MUSHAF_FILTERS[colorIdx]; img.style.filter = "none";
+      if (lang === "ar") { img.src = MUSHAF_FILTERS[colorIdx]; img.style.filter = "none"; }
+      else { img.src = screensForLang()[1]; img.style.filter = CSS_FILTERS[colorIdx]; }
       chip.textContent = t().mushaf_colors[colorIdx];
       Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === colorIdx ? "on" : ""; });
     }
