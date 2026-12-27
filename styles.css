@@ -521,3 +521,10 @@ img,svg,video{max-width:100%}
     repeating-linear-gradient(-45deg, color-mix(in srgb,var(--gold) 7%,transparent) 0 1px, transparent 1px 26px);
   filter:none;transform:none;inset:0;opacity:1;
 }
+
+/* ===== v45: verse block centered under gallery phones ===== */
+.verse-block{text-align:center;margin:54px auto 6px;padding:30px 20px 26px;max-width:560px;
+  border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.verse-block .verse{font-size:1.9rem;margin:0}
+.verse-block .verse-ref{margin:14px 0 0;opacity:.75;font-size:.92rem}
