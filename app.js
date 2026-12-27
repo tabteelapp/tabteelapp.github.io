@@ -32,7 +32,8 @@
     moon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 30A16 16 0 1 1 18 10a13 13 0 0 0 20 20z"/><path d="M36 8l.9 2.1L39 11l-2.1.9L36 14l-.9-2.1L33 11l2.1-.9z"/></svg>'
   };
   var SCREENS = ["assets/home-ar.jpg","assets/mushaf.jpg","assets/azkar.jpg","assets/stories.jpg","assets/hifz.jpg","assets/radio.jpg"];
-  var tasbihCount = 0, currentScreen = SCREENS[1];
+  var tasbihCount = 0, currentScreenIdx = 1;
+  function screensForLang() { return (window.SCREEN_IMGS && window.SCREEN_IMGS[lang]) || SCREENS; }
 
   var lang = localStorage.getItem("tabteel-lang") || "ar";
   if (!TABTEEL_I18N[lang]) lang = "ar";
@@ -136,8 +137,8 @@
   function buildFeatures() {
     var g = el("featuresGrid"); if (!g) return;
     g.innerHTML = "";
-    var shots = ["assets/home-" + lang + ".jpg", "assets/mushaf.jpg", "assets/azkar.jpg",
-                 "assets/hifz.jpg", "assets/radio.jpg", "assets/stories.jpg"];
+    var sc = screensForLang();
+    var shots = [sc[0], sc[1], sc[2], sc[4], sc[5], sc[3]];
     t().features.forEach(function (f, i) {
       var d = document.createElement("article");
       d.className = "card card-shot reveal in";
@@ -197,14 +198,14 @@
   function buildGallery() {
     var g = el("thumbs"); if (!g) return;
     g.innerHTML = "";
-    SCREENS.forEach(function (kind, i) {
+    screensForLang().forEach(function (kind, i) {
       var b = document.createElement("button");
-      b.className = "thumb" + (kind === currentScreen ? " active" : "");
+      b.className = "thumb" + (i === currentScreenIdx ? " active" : "");
       b.innerHTML = '<span class="mini-phone"><img loading="lazy" alt=""></span>';
       b.querySelector("img").src = kind;
       var tl = b.querySelector(".thumb-label"); if (tl) tl.textContent = t().gallery[i] || "";
       b.addEventListener("click", function () {
-        currentScreen = kind; el("showcaseScreen").src = kind; cycleMushafColors();
+        currentScreenIdx = i; el("showcaseScreen").src = kind; cycleMushafColors();
         g.querySelectorAll(".thumb").forEach(function (x) { x.classList.remove("active"); });
         b.classList.add("active");
       });
@@ -218,7 +219,7 @@
     clearInterval(colorTimer);
     var img = el("showcaseScreen"), chip = el("colorChip"), dots = el("colorDots");
     if (!img || !chip) return;
-    if (currentScreen !== "assets/mushaf.jpg") { chip.style.display = "none"; dots.style.display = "none"; img.style.filter = "none"; return; }
+    if (currentScreenIdx !== 1) { chip.style.display = "none"; dots.style.display = "none"; img.style.filter = "none"; return; }
     chip.style.display = ""; dots.style.display = "";
     dots.innerHTML = MUSHAF_FILTERS.map(function () { return "<i></i>"; }).join("");
     function apply() {
@@ -332,7 +333,7 @@
     if (cyc) cyc.textContent = LANG_LABEL[lang];
     applyStaticText();
     buildThemeBar();
-    buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); cycleMushafColors(); buildFaq();
+    buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
     buildDownload(); applyVideo(); buildLegal(); applyFooter();
     renderScreens();
   }
