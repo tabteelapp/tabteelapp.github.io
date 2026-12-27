@@ -498,3 +498,9 @@ img,svg,video{max-width:100%}
 
 /* ===== v39: verse ornaments always inward ===== */
 .verse{direction:rtl;unicode-bidi:isolate}
+
+/* ===== v42: verse aligned with text above ===== */
+.verse{text-align:right}
+[dir="ltr"] .verse{text-align:left}
+.verse-ref{text-align:right}
+[dir="ltr"] .verse-ref{text-align:left}
