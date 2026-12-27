@@ -31,5 +31,9 @@ const TABTEEL_CONFIG = {
     en: "https://huggingface.co/datasets/tabteel/tabteel-story-audio/resolve/main/promo/tabteel-promo-en.mp4", // English
     fr: "https://huggingface.co/datasets/tabteel/tabteel-story-audio/resolve/main/promo/tabteel-promo-fr.mp4", // Français
     ur: "https://huggingface.co/datasets/tabteel/tabteel-story-audio/resolve/main/promo/tabteel-promo-ur.mp4"  // اردو
-  }
+  },
+
+  // آراء مستخدمين حقيقية معتمدة فقط. مثال:
+  // { name: "الاسم", country: "الدولة", rating: 5, text: { ar: "...", en: "...", fr: "...", ur: "..." } }
+  reviews: []
 };

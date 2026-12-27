@@ -344,6 +344,101 @@
     var y = el("year"); if (y) y.textContent = new Date().getFullYear();
   }
 
+
+  var REV = {
+    ar:{kicker:"آراء المستخدمين",title:"آراء وتجارب المستخدمين",empty:"كن من أوائل المقيّمين لتبتيل — شاركنا تجربتك ودعاءك",
+      form:"شاركنا رأيك",name:"اسمك",country:"بلدك",text:"اكتب تجربتك مع تبتيل…",submit:"إرسال رأيي",
+      note:"سيفتح بريدك لإرسال رأيك إلينا، وبعد مراجعته قد يُنشر هنا. جزاك الله خيرًا.",
+      avg:function(a,n){return "متوسط التقييم "+a+" من 5 ("+n+" رأي)";},visits:"زيارة للموقع",subject:"رأي جديد في تطبيق تبتيل"},
+    en:{kicker:"User Reviews",title:"User Reviews & Feedback",empty:"Be among the first to review Tabteel — share your experience and your dua",
+      form:"Share your review",name:"Your name",country:"Your country",text:"Write your experience with Tabteel…",submit:"Send my review",
+      note:"Your email app will open to send us your review; after approval it may be published here. May Allah reward you.",
+      avg:function(a,n){return "Average rating "+a+" of 5 ("+n+" reviews)";},visits:"Site Visits",subject:"New Tabteel review"},
+    fr:{kicker:"Avis des utilisateurs",title:"Avis des utilisateurs",empty:"Soyez parmi les premiers à évaluer Tabteel — partagez votre expérience et votre dua",
+      form:"Partagez votre avis",name:"Votre nom",country:"Votre pays",text:"Écrivez votre expérience avec Tabteel…",submit:"Envoyer mon avis",
+      note:"Votre messagerie s'ouvrira pour nous envoyer votre avis ; après validation, il pourra être publié ici. Qu'Allah vous récompense.",
+      avg:function(a,n){return "Note moyenne "+a+" sur 5 ("+n+" avis)";},visits:"Visites du site",subject:"Nouvel avis Tabteel"},
+    ur:{kicker:"صارفین کی آراء",title:"صارفین کی آراء اور تجربات",empty:"تبتیل کا جائزہ لینے والوں میں سب سے پہلے بنیں — اپنا تجربہ اور دعا شیئر کریں",
+      form:"اپنی رائے شیئر کریں",name:"آپ کا نام",country:"آپ کا ملک",text:"تبتیل کے ساتھ اپنا تجربہ لکھیں…",submit:"میری رائے بھیجیں",
+      note:"آپ کی ای میل ایپ کھلے گی تاکہ آپ اپنی رائے بھیج سکیں؛ منظوری کے بعد یہ یہاں شائع ہو سکتی ہے۔ جزاک اللہ خیرا۔",
+      avg:function(a,n){return "اوسط درجہ "+a+" از 5 ("+n+" آراء)";},visits:"ویب سائٹ وزٹس",subject:"تبتیل کی نئی رائے"}
+  };
+  var reviewRating = 5, visitCount = null;
+  function starsHtml(n){var s="";for(var i=1;i<=5;i++)s+='<span class="star'+(i<=n?" on":"")+'">★</span>';return s;}
+  function buildReviews() {
+    var grid = el("reviewsGrid"); if (!grid) return;
+    var L = REV[lang];
+    el("reviewsKicker").textContent = L.kicker;
+    el("reviewsTitle").textContent = L.title;
+    el("reviewFormTitle").textContent = L.form;
+    el("reviewName").placeholder = L.name;
+    el("reviewCountry").placeholder = L.country;
+    el("reviewText").placeholder = L.text;
+    el("reviewSubmit").textContent = L.submit;
+    el("reviewNote").textContent = L.note;
+    var stars = el("reviewStars");
+    stars.innerHTML = "";
+    for (var i = 1; i <= 5; i++) (function (n) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "star-btn" + (n <= reviewRating ? " on" : ""); b.textContent = "★";
+      b.setAttribute("aria-label", n + "/5");
+      b.addEventListener("click", function () { reviewRating = n; buildReviews(); });
+      stars.appendChild(b);
+    })(i);
+    var reviews = (window.TABTEEL_CONFIG && TABTEEL_CONFIG.reviews) || [];
+    grid.innerHTML = "";
+    if (!reviews.length) {
+      el("reviewsAvg").textContent = "";
+      var d = document.createElement("div");
+      d.className = "review-card review-empty";
+      d.innerHTML = '<div class="review-stars">' + starsHtml(5) + '</div><p></p>';
+      d.querySelector("p").textContent = L.empty;
+      grid.appendChild(d);
+    } else {
+      var sum = 0;
+      reviews.forEach(function (r) {
+        sum += r.rating || 5;
+        var c = document.createElement("div");
+        c.className = "review-card";
+        c.innerHTML = '<div class="review-stars">' + starsHtml(r.rating || 5) + '</div><p class="review-text"></p><p class="review-meta"></p>';
+        c.querySelector(".review-text").textContent = (r.text && (r.text[lang] || r.text.ar || r.text.en)) || "";
+        c.querySelector(".review-meta").textContent = r.name + (r.country ? " — " + r.country : "");
+        grid.appendChild(c);
+      });
+      el("reviewsAvg").textContent = L.avg((sum / reviews.length).toFixed(1), reviews.length);
+    }
+    renderVisitPill();
+  }
+  function renderVisitPill() {
+    var pill = el("visitPill"); if (!pill || visitCount === null) return;
+    var loc = {ar:"ar-EG",en:"en-US",fr:"fr-FR",ur:"ur-PK"}[lang];
+    pill.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><b></b><span></span>';
+    pill.querySelector("b").textContent = visitCount.toLocaleString(loc);
+    pill.querySelector("span").textContent = REV[lang].visits;
+    pill.hidden = false;
+  }
+  function initCounter() {
+    if (!el("visitPill")) return;
+    var counted = false;
+    try { counted = sessionStorage.getItem("tabteel-counted") === "1"; } catch (e) {}
+    var url = "https://abacus.jasoncameron.dev/" + (counted ? "get" : "hit") + "/tabteelapp-com/visits";
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      if (typeof d.value === "number" && d.value > 0) {
+        visitCount = d.value;
+        try { sessionStorage.setItem("tabteel-counted", "1"); } catch (e) {}
+        renderVisitPill();
+      }
+    }).catch(function () {});
+  }
+  var submitBtn = el("reviewSubmit");
+  if (submitBtn) submitBtn.addEventListener("click", function () {
+    var L = REV[lang];
+    var body = el("reviewName").value + " (" + el("reviewCountry").value + ")\n" +
+      "★".repeat(reviewRating) + " " + reviewRating + "/5\n\n" + el("reviewText").value;
+    location.href = "mailto:" + TABTEEL_CONFIG.contactEmail +
+      "?subject=" + encodeURIComponent(L.subject) + "&body=" + encodeURIComponent(body);
+  });
+
   function applyLanguage() {
     document.documentElement.lang = lang;
     var TITLES = {ar:"تبتيل - Tabteel | رفيقك الإسلامي الشامل", en:"Tabteel | Your Complete Islamic Companion",
@@ -365,7 +460,7 @@
     applyStaticText();
     buildThemeBar();
     buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
-    buildDownload(); applyVideo(); buildLegal(); applyFooter();
+    buildDownload(); applyVideo(); buildLegal(); applyFooter(); buildReviews();
     renderScreens();
   }
 
@@ -397,4 +492,5 @@
 
   applyTheme();
   applyLanguage();
+  initCounter();
 })();
