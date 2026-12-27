@@ -504,3 +504,6 @@ img,svg,video{max-width:100%}
 [dir="ltr"] .verse{text-align:left}
 .verse-ref{text-align:right}
 [dir="ltr"] .verse-ref{text-align:left}
+
+/* ===== v43: verse centered under text ===== */
+.verse,.verse-ref,[dir="ltr"] .verse,[dir="ltr"] .verse-ref{text-align:center}
