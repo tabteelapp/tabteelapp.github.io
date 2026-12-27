@@ -572,3 +572,11 @@ img,svg,video{max-width:100%}
   .chip-1{inset-inline-start:-84px}
   .chip-2{inset-inline-end:-84px}
 }
+
+/* ===== v53: verse full-width centered, badges zero overlap ===== */
+.verse-block{grid-column:1/-1;justify-self:center;margin-inline:auto;text-align:center;width:min(560px,100%)}
+#hero,section.hero{overflow-x:clip}
+@media(min-width:641px){
+  .float-chip.chip-1{inset-inline-start:-158px}
+  .float-chip.chip-2{inset-inline-end:-158px}
+}
