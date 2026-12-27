@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تبتيل - Tabteel | تحميل التطبيق</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/app-icon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+background:linear-gradient(165deg,#06362B,#0B4A3A);color:#F8F6F1;font-family:system-ui,sans-serif;padding:24px}
+.card{max-width:420px}
+img{width:96px;height:96px;border-radius:24px}
+h1{margin:18px 0 8px;font-size:1.6rem}
+p{color:#d8e6dd;line-height:1.8}
+a.btn{display:inline-block;margin-top:18px;padding:14px 34px;border-radius:999px;background:#E5C158;
+color:#06362B;font-weight:800;text-decoration:none;font-size:1.05rem}
+.spin{width:34px;height:34px;margin:20px auto 0;border-radius:50%;
+border:3px solid rgba(229,193,88,.3);border-top-color:#E5C158;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+<img src="../assets/app-icon.png" alt="Tabteel">
+<h1 id="title">تبتيل</h1>
+<p id="msg"></p>
+<div class="spin"></div>
+<a class="btn" id="dl" href="#">حمّل الآن</a>
+</div>
+<script src="../config.js"></script>
+<script>
+(function(){
+  var L={
+    ar:{dir:"rtl",title:"تحميل تطبيق تبتيل",msg:"جارٍ تحويلك لبدء التحميل… إن لم يبدأ تلقائيًا اضغط الزر.",btn:"حمّل الآن"},
+    en:{dir:"ltr",title:"Download Tabteel",msg:"Redirecting you to start the download… If it doesn't start automatically, tap the button.",btn:"Download Now"},
+    fr:{dir:"ltr",title:"Télécharger Tabteel",msg:"Redirection vers le téléchargement… S'il ne démarre pas automatiquement, appuyez sur le bouton.",btn:"Télécharger"},
+    ur:{dir:"rtl",title:"تبتیل ڈاؤن لوڈ کریں",msg:"ڈاؤن لوڈ شروع کرنے کے لیے آپ کو منتقل کیا جا رہا ہے… اگر خود شروع نہ ہو تو بٹن دبائیں۔",btn:"ابھی ڈاؤن لوڈ کریں"}
+  };
+  var lang=(navigator.language||"ar").slice(0,2);
+  if(!L[lang])lang="en";
+  document.documentElement.lang=lang;
+  document.documentElement.dir=L[lang].dir;
+  document.getElementById("title").textContent=L[lang].title;
+  document.getElementById("msg").textContent=L[lang].msg;
+  var c=window.TABTEEL_CONFIG||{};
+  var url=(c.showGooglePlayLive&&c.googlePlayUrl)?c.googlePlayUrl:c.apkDownloadUrl;
+  var a=document.getElementById("dl");
+  a.textContent=L[lang].btn;
+  a.href=url||"https://tabteelapp.com";
+  if(url)setTimeout(function(){location.replace(url);},600);
+})();
+</script>
+</body>
+</html>
