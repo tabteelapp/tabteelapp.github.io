@@ -382,7 +382,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "star-btn" + (n <= reviewRating ? " on" : ""); b.textContent = "★";
       b.setAttribute("aria-label", n + "/5");
-      b.addEventListener("click", function () { reviewRating = n; buildReviews(); });
+      b.addEventListener("click", function () { reviewRating = n; buildReviews(); buildSupport(); });
       stars.appendChild(b);
     })(i);
     var reviews = (window.TABTEEL_CONFIG && TABTEEL_CONFIG.reviews) || [];
@@ -439,6 +439,27 @@
       "?subject=" + encodeURIComponent(L.subject) + "&body=" + encodeURIComponent(body);
   });
 
+
+  var SUPPORT = {
+    ar:{kicker:"مساهمة مجتمعية",badge:"مجاني ١٠٠٪ • بدون إعلانات",title:"ادعم استمرار وتطوير تبتيل",
+      text:"تبتيل مجاني بالكامل للجميع وبدون إعلانات ولا أي قيود. إن تيسر لك وحببت المساهمة في تغطية مصاريف التشغيل وتطوير الميزات الجديدة فجزاك الله خيراً، وإن لم يتيسر فالتطبيق لك دائماً ويكفينا منك دعوة طيبة.",btn:"ادعم تطوير تبتيل"},
+    en:{kicker:"Community Support",badge:"100% Free • Ad-Free",title:"Support Tabteel's Development",
+      text:"Tabteel is 100% free for everyone with no ads or locked features. Optional support is always welcome if you're able to help cover hosting and updates—otherwise, enjoy the app freely and keep us in your prayers.",btn:"Support Tabteel"},
+    fr:{kicker:"Soutien communautaire",badge:"100 % gratuit • Sans publicité",title:"Soutenir le développement de Tabteel",
+      text:"Tabteel est 100 % gratuit pour tous, sans publicité ni fonctionnalités verrouillées. Votre soutien est entièrement facultatif si vous pouvez aider aux frais d'hébergement ; sinon, profitez librement de l'application.",btn:"Soutenir Tabteel"},
+    ur:{kicker:"کمیونٹی تعاون",badge:"100٪ مفت • اشتہارات کے بغیر",title:"تبتیل کی ترقی میں تعاون کریں",
+      text:"تبتیل سب کے لیے مکمل طور پر مفت اور اشتہارات سے پاک ہے۔ اگر آپ آسانی سے ہوسٹنگ اور اپڈیٹس میں تعاون کرنا چاہیں تو جزاک اللہ خیراً، ورنہ ایپ ہمیشہ آپ کے لیے مفت دستیاب ہے اور بس دعاؤں میں یاد رکھیں۔",btn:"تبتیل کی حمایت کریں"}
+  };
+  function buildSupport() {
+    if (!el("supportTitle")) return;
+    var L = SUPPORT[lang];
+    el("supportKicker").textContent = L.kicker;
+    el("supportBadge").textContent = L.badge;
+    el("supportTitle").textContent = L.title;
+    el("supportText").textContent = L.text;
+    el("supportBtn").textContent = L.btn;
+  }
+
   function applyLanguage() {
     document.documentElement.lang = lang;
     var TITLES = {ar:"تبتيل - Tabteel | رفيقك الإسلامي الشامل", en:"Tabteel | Your Complete Islamic Companion",
@@ -460,7 +481,7 @@
     applyStaticText();
     buildThemeBar();
     buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
-    buildDownload(); applyVideo(); buildLegal(); applyFooter(); buildReviews();
+    buildDownload(); applyVideo(); buildLegal(); applyFooter(); buildReviews(); buildSupport();
     renderScreens();
   }
 
