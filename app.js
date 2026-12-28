@@ -462,7 +462,7 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
-    var TITLES = {ar:"تبتيل - Tabteel | رفيقك الإسلامي الشامل", en:"Tabteel | Your Complete Islamic Companion",
+    var TITLES = {ar:"تطبيق تبتيل - Tabteel | القرآن الكريم، مواقيت الصلاة، الأذكار والقبلة", en:"Tabteel | Your Complete Islamic Companion",
       fr:"Tabteel | Votre compagnon islamique complet", ur:"تبتیل - Tabteel | آپ کا جامع اسلامی ساتھی"};
     if (!document.body.dataset.page) document.title = TITLES[lang];
     document.querySelectorAll(".brand-name").forEach(function (n) {
