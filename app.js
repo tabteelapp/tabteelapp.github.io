@@ -537,6 +537,40 @@
     themeMenu.addEventListener("click", function () { themeMenu.hidden = true; });
   }
   applyMode();
+  var SHARE = {
+    ar:{title:"شارك الخير وانشر النفع",text:"الدال على الخير كفاعله — شارك تبتيل مع أهلك وأصحابك ليستفيدوا من تطبيق إسلامي مجاني بلا إعلانات.",main:"مشاركة فورية",wa:"واتساب",fb:"فيسبوك",copy:"نسخ الرابط",copied:"تم النسخ ✓",follow:"تابع صفحتنا الرسمية على فيسبوك",msg:"تطبيق تبتيل — رفيقك الإسلامي الشامل للقرآن والصلاة والأذكار، مجاني بالكامل وبدون إعلانات: https://tabteelapp.com"},
+    en:{title:"Share the Good",text:"Whoever guides to goodness earns its reward — share Tabteel with family and friends.",main:"Share Now",wa:"WhatsApp",fb:"Facebook",copy:"Copy Link",copied:"Copied ✓",follow:"Follow our official Facebook page",msg:"Tabteel — your complete Islamic companion, fully free with no ads: https://tabteelapp.com"},
+    fr:{title:"Partagez le bien",text:"Celui qui guide vers le bien en reçoit la récompense — partagez Tabteel avec vos proches.",main:"Partager",wa:"WhatsApp",fb:"Facebook",copy:"Copier le lien",copied:"Copié ✓",follow:"Suivez notre page Facebook officielle",msg:"Tabteel — votre compagnon islamique complet, gratuit et sans publicité : https://tabteelapp.com"},
+    ur:{title:"خیر بانٹیں، نفع پھیلائیں",text:"نیکی کی طرف رہنمائی کرنے والے کو اسی کا اجر ملتا ہے — تبتیل اپنے عزیزوں کے ساتھ بانٹیں۔",main:"ابھی بانٹیں",wa:"واٹس ایپ",fb:"فیس بک",copy:"لنک کاپی کریں",copied:"کاپی ہو گیا ✓",follow:"ہمارا سرکاری فیس بک پیج فالو کریں",msg:"تبتیل — قرآن، نماز اور اذکار کے لیے آپ کا جامع اسلامی ساتھی، مکمل مفت اور بغیر اشتہارات: https://tabteelapp.com"}
+  };
+  function renderShare() {
+    var sh = SHARE[lang] || SHARE.ar;
+    if (!el("shareTitle")) return;
+    el("shareTitle").textContent = sh.title;
+    el("shareText").textContent = sh.text;
+    el("shareMain").textContent = sh.main;
+    el("shareWa").textContent = sh.wa;
+    el("shareFb").textContent = sh.fb;
+    el("shareCopy").textContent = sh.copy;
+    el("shareFollow").textContent = sh.follow;
+    el("shareFollow").href = (window.TABTEEL_CONFIG || {}).facebookPageUrl || "https://www.facebook.com/tabteelapp";
+    el("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(sh.msg);
+    el("shareFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://tabteelapp.com");
+  }
+  if (el("shareMain")) {
+    el("shareMain").addEventListener("click", function () {
+      var sh = SHARE[lang] || SHARE.ar;
+      if (navigator.share) navigator.share({title:"Tabteel",text:sh.msg,url:"https://tabteelapp.com"}).catch(function(){});
+      else if (navigator.clipboard) navigator.clipboard.writeText(sh.msg);
+    });
+    el("shareCopy").addEventListener("click", function () {
+      var sh = SHARE[lang] || SHARE.ar, btn = this;
+      if (navigator.clipboard) navigator.clipboard.writeText("https://tabteelapp.com").then(function () {
+        btn.textContent = sh.copied;
+        setTimeout(function () { btn.textContent = sh.copy; }, 1800);
+      });
+    });
+  }
 
   applyLanguage();
   initCounter();
