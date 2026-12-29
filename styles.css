@@ -1159,3 +1159,8 @@ img,svg,video{max-width:100%}
 /* ===== v95 hero text never clipped ===== */
 .hero .sub,.hero p{max-width:100%;overflow-wrap:break-word}
 @media(max-width:640px){.hero .wrap{padding-inline:20px}}
+
+/* ===== v96 copy-link button solid, harmonised with WA/FB ===== */
+.share-btn.copy{background:linear-gradient(135deg,color-mix(in srgb,var(--deep,#06362B) 82%,#fff 6%),color-mix(in srgb,var(--deep,#06362B) 62%,#000 12%));color:#F8F6F1;border:1px solid color-mix(in srgb,var(--gold,#D4AF37) 55%,transparent);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+[data-mode="day"] .share-btn.copy{background:linear-gradient(135deg,var(--p,#06362B),color-mix(in srgb,var(--p,#06362B) 72%,#000));color:#fff}
+.share-btn.wa,.share-btn.fb{box-shadow:0 10px 24px rgba(0,0,0,.22)}
