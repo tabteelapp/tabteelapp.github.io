@@ -1198,3 +1198,14 @@ img,video{max-width:100%}
   #salawatFab{width:60px;height:60px;bottom:14px;inset-inline-end:14px}
   section{padding-inline:0}
 }
+
+/* ===== v101 hero shift fix ===== */
+@media(max-width:640px){
+  .hero .wrap{padding-inline:0}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-grid>*{min-width:0;max-width:100%}
+  .stats,.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+  .stats>*,.hero-stats>*{min-width:0;padding-inline:4px}
+  #daily-tools .dt-verse-actions .dt-btn{font-size:.82rem;gap:6px}
+  #daily-tools .dt-verse-actions .dt-btn svg{width:16px;height:16px;flex:none}
+}
