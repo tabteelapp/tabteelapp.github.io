@@ -108,6 +108,7 @@
     document.querySelectorAll(".theme-dot").forEach(function (b) {
       b.classList.toggle("active", b.dataset.theme === theme);
     });
+    if (typeof renderSalawat === "function") renderSalawat();
   }
   function buildThemeBar() {
     var bar = el("themeBar"); if (!bar) return;
@@ -479,7 +480,7 @@
     var cyc = el("langCycle");
     if (cyc) cyc.textContent = LANG_LABEL[lang];
     applyStaticText();
-    buildThemeBar(); renderShare();
+    buildThemeBar(); renderShare(); renderSalawat();
     buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
     buildDownload(); applyVideo(); buildLegal(); applyFooter(); buildReviews(); buildSupport();
     renderScreens();
@@ -568,6 +569,69 @@
       if (navigator.clipboard) navigator.clipboard.writeText("https://tabteelapp.com").then(function () {
         btn.textContent = sh.copied;
         setTimeout(function () { btn.textContent = sh.copy; }, 1800);
+      });
+    });
+  }
+
+  // ===== Nafahat Tabteel: salawat =====
+  var SALAWAT = {
+    formulas: ["اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ","اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ","صَلَّى اللهُ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ"],
+    ar:{kicker:"نَفَحَات تَبْتِيل",title:"صَلِّ عَلَى النَّبِيِّ ﷺ",ref:"[الأحزاب: 56]",tr:"",play:"استمع للصلاة على النبي ﷺ",tap:"صلّيتُ على النبي ﷺ",count:"مجموع صلواتك",reset:"تصفير العداد",reminder:"تذكير صوتي كل",off:"إيقاف"},
+    en:{kicker:"Nafahat Tabteel",title:"Send Blessings on the Prophet ﷺ",ref:"[Al-Ahzab: 56]",tr:"Indeed, Allah and His angels send blessings on the Prophet. O you who believe, send blessings and peace upon him.",play:"Listen to the salawat",tap:"I sent blessings on the Prophet ﷺ",count:"Your total blessings",reset:"Reset counter",reminder:"Audio reminder every",off:"Off"},
+    fr:{kicker:"Nafahat Tabteel",title:"Priez sur le Prophète ﷺ",ref:"[Al-Ahzab : 56]",tr:"Certes, Allah et Ses anges prient sur le Prophète. Ô vous qui croyez, priez sur lui et saluez-le.",play:"Écouter la salawat",tap:"J'ai prié sur le Prophète ﷺ",count:"Vos prières au total",reset:"Réinitialiser",reminder:"Rappel audio toutes les",off:"Arrêt"},
+    ur:{kicker:"نفحات تبتیل",title:"نبی ﷺ پر درود بھیجیں",ref:"[الاحزاب: 56]",tr:"بے شک اللہ اور اس کے فرشتے نبی پر درود بھیجتے ہیں، اے ایمان والو تم بھی ان پر درود و سلام بھیجو۔",play:"درود سنیں",tap:"میں نے نبی ﷺ پر درود بھیجا",count:"آپ کے کل درود",reset:"کاؤنٹر صفر کریں",reminder:"صوتی یاددہانی ہر",off:"بند"}
+  };
+  var salawatIdx = 0, salawatAudio = null, salawatTimer = null;
+  function salawatTotal(){ return parseInt(localStorage.getItem("tabteel-salawat")||"0",10)||0; }
+  function renderSalawat(){
+    if (!el("salawatFab")) return;
+    var L = SALAWAT[lang] || SALAWAT.ar, total = salawatTotal();
+    var themeId = document.documentElement.dataset.theme || "emerald";
+    if (window.SALAWAT_IMG) el("salawatFabImg").src = window.SALAWAT_IMG[themeId] || window.SALAWAT_IMG.emerald;
+    el("salawatBadge").textContent = total;
+    el("salawatKicker").textContent = L.kicker;
+    el("salawatTitle").textContent = L.title;
+    el("salawatVerseRef").textContent = L.ref;
+    el("salawatVerseTr").textContent = L.tr;
+    el("salawatVerseTr").style.display = L.tr ? "" : "none";
+    el("salawatFormula").textContent = SALAWAT.formulas[salawatIdx];
+    el("salawatPlayLabel").textContent = L.play;
+    el("salawatTap").textContent = L.tap;
+    el("salawatCount").textContent = total;
+    el("salawatCountLabel").textContent = L.count;
+    el("salawatReset").textContent = L.reset;
+    el("salawatReminderLabel").textContent = L.reminder;
+    el("salawatOff").textContent = L.off;
+    el("salawatRing").style.strokeDashoffset = 339.3 * (1 - (total % 10 === 0 && total > 0 ? 10 : total % 10) / 10);
+  }
+  function playSalawat(){
+    if (!window.SALAWAT_AUDIO) return;
+    if (!salawatAudio) { salawatAudio = new Audio(window.SALAWAT_AUDIO); salawatAudio.preload = "none"; }
+    var btn = el("salawatPlay");
+    salawatAudio.onended = function(){ if (btn) btn.classList.remove("playing"); };
+    salawatAudio.currentTime = 0;
+    salawatAudio.play().then(function(){ if (btn) btn.classList.add("playing"); }).catch(function(){});
+  }
+  if (el("salawatFab")) {
+    el("salawatFab").addEventListener("click", function(){ el("salawatOverlay").hidden = false; renderSalawat(); });
+    el("salawatClose").addEventListener("click", function(){ el("salawatOverlay").hidden = true; });
+    el("salawatOverlay").addEventListener("click", function(e){ if (e.target === this) this.hidden = true; });
+    el("salawatNext").addEventListener("click", function(){ salawatIdx = (salawatIdx+1)%3; renderSalawat(); });
+    el("salawatPrev").addEventListener("click", function(){ salawatIdx = (salawatIdx+2)%3; renderSalawat(); });
+    el("salawatPlay").addEventListener("click", playSalawat);
+    el("salawatTap").addEventListener("click", function(){
+      localStorage.setItem("tabteel-salawat", salawatTotal()+1);
+      if (navigator.vibrate) navigator.vibrate(12);
+      renderSalawat();
+    });
+    el("salawatReset").addEventListener("click", function(){ localStorage.setItem("tabteel-salawat","0"); renderSalawat(); });
+    document.querySelectorAll(".salawat-reminder-btns button").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll(".salawat-reminder-btns button").forEach(function(x){x.classList.remove("active");});
+        b.classList.add("active");
+        if (salawatTimer) { clearInterval(salawatTimer); salawatTimer = null; }
+        var min = parseInt(b.dataset.min,10);
+        if (min > 0) salawatTimer = setInterval(playSalawat, min*60*1000);
       });
     });
   }

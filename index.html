@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=76">
+<link rel="stylesheet" href="styles.css?v=77">
 </head>
 <body>
 
@@ -327,12 +327,30 @@
   </div>
 </footer>
 
-<script src="config.js?v=76"></script>
-<script src="i18n.js?v=76"></script>
-<script src="screens-i18n.js?v=76"></script>
-<script src="covers.js?v=76"></script>
-<script src="theme-screens.js?v=76"></script>
-<script src="mushaf-colors.js?v=76"></script>
-<script src="app.js?v=76"></script>
+
+<!-- Nafahat Tabteel: salawat medallion -->
+<button id="salawatFab" aria-label="صل على النبي"><img id="salawatFabImg" alt="محمد ﷺ"><span id="salawatBadge">0</span></button>
+<div id="salawatOverlay" hidden>
+ <div class="salawat-card" role="dialog" aria-modal="true">
+  <div class="salawat-head"><img src="assets/logo.svg" alt="" class="salawat-logo"><div><div class="salawat-kicker" id="salawatKicker"></div><h2 id="salawatTitle"></h2></div><button id="salawatClose" aria-label="×">×</button></div>
+  <div class="salawat-verse"><p dir="rtl">﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾</p><span id="salawatVerseRef"></span><p class="salawat-verse-tr" id="salawatVerseTr"></p></div>
+  <div class="salawat-formula"><button id="salawatPrev" aria-label="‹">‹</button><p dir="rtl" id="salawatFormula"></p><button id="salawatNext" aria-label="›">›</button></div>
+  <button id="salawatPlay"><span class="salawat-play-icon">▶</span><span class="salawat-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="salawatPlayLabel"></span></button>
+  <div class="salawat-tasbih">
+    <div class="salawat-ring"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="54"/><circle class="ring-fg" id="salawatRing" cx="60" cy="60" r="54"/></svg><div class="salawat-count"><strong id="salawatCount">0</strong><span id="salawatCountLabel"></span></div></div>
+    <button id="salawatTap"></button>
+    <button id="salawatReset"></button>
+  </div>
+  <div class="salawat-reminder"><span id="salawatReminderLabel"></span><div class="salawat-reminder-btns"><button data-min="0" class="active" id="salawatOff"></button><button data-min="5">5</button><button data-min="10">10</button><button data-min="15">15</button></div></div>
+ </div>
+</div>
+<script src="salawat-assets.js?v=77"></script>
+<script src="config.js?v=77"></script>
+<script src="i18n.js?v=77"></script>
+<script src="screens-i18n.js?v=77"></script>
+<script src="covers.js?v=77"></script>
+<script src="theme-screens.js?v=77"></script>
+<script src="mushaf-colors.js?v=77"></script>
+<script src="app.js?v=77"></script>
 </body>
 </html>

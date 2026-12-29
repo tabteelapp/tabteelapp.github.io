@@ -873,3 +873,47 @@ img,svg,video{max-width:100%}
 [data-mode="night"][data-theme="rose"] .app-icon-big{background:linear-gradient(160deg,#7A4664,#402939)}
 [data-mode="night"][data-theme="turquoise"] .app-icon-big{background:linear-gradient(160deg,#17808F,#0E4D57)}
 [data-mode="night"][data-theme="obsidian"] .app-icon-big{background:linear-gradient(160deg,#333338,#17171A)}
+
+/* ===== v77 Nafahat Tabteel salawat ===== */
+#salawatFab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:900;width:72px;height:72px;border-radius:50%;border:none;padding:0;background:transparent;cursor:pointer;animation:salawatPulse 3.2s ease-in-out infinite}
+#salawatFab img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+#salawatBadge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:linear-gradient(135deg,#E5C158,#B98A2E);color:#231a05;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3);font-family:Cairo,sans-serif}
+@keyframes salawatPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(229,193,88,.35))}50%{filter:drop-shadow(0 0 18px rgba(229,193,88,.65))}}
+#salawatOverlay{position:fixed;inset:0;z-index:1000;background:rgba(4,20,16,.55);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+#salawatOverlay[hidden]{display:none}
+.salawat-card{width:min(460px,100%);max-height:92vh;overflow:auto;border-radius:26px;padding:22px;background:linear-gradient(165deg,var(--deep,#06362B),rgba(10,40,32,.92));border:1px solid rgba(229,193,88,.45);box-shadow:0 30px 70px rgba(0,0,0,.5);color:#F8F6F1;font-family:Cairo,sans-serif;text-align:center}
+[data-mode="day"] .salawat-card{background:linear-gradient(165deg,#fffdf7,#f7f1de);color:var(--p,#06362B)}
+.salawat-head{display:flex;align-items:center;gap:12px;text-align:start}
+.salawat-logo{width:42px;height:42px;border-radius:12px;background:var(--p,#06362B);padding:6px;box-sizing:border-box}
+.salawat-head h2{margin:0;font-size:21px}
+.salawat-kicker{font-size:12px;letter-spacing:.5px;color:#C9A44A;font-weight:700}
+#salawatClose{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(229,193,88,.5);background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.salawat-verse{margin:18px 0;padding:16px;border:1px solid rgba(201,164,74,.55);border-radius:16px;position:relative}
+.salawat-verse p{font-family:Amiri,serif;font-size:20px;line-height:2;margin:0}
+.salawat-verse span{font-size:12px;color:#C9A44A;font-weight:700}
+.salawat-verse-tr{font-family:Cairo,sans-serif!important;font-size:13px!important;line-height:1.7!important;opacity:.85;margin-top:8px!important}
+.salawat-formula{display:flex;align-items:center;gap:8px;margin:14px 0}
+.salawat-formula p{flex:1;font-family:Amiri,serif;font-size:21px;line-height:1.9;margin:0;min-height:76px;display:flex;align-items:center;justify-content:center}
+.salawat-formula button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(229,193,88,.5);background:transparent;color:#C9A44A;font-size:22px;cursor:pointer;flex:none}
+#salawatPlay{display:flex;align-items:center;gap:12px;margin:6px auto 18px;padding:10px 22px;border-radius:999px;border:1px solid rgba(229,193,88,.6);background:linear-gradient(135deg,rgba(229,193,88,.22),rgba(185,138,46,.12));color:inherit;font-family:Cairo,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.salawat-wave{display:flex;gap:3px;align-items:center;height:18px}
+.salawat-wave i{width:3px;height:6px;border-radius:2px;background:#C9A44A;display:block}
+#salawatPlay.playing .salawat-wave i{animation:salawatWave .9s ease-in-out infinite}
+#salawatPlay.playing .salawat-wave i:nth-child(2){animation-delay:.12s}#salawatPlay.playing .salawat-wave i:nth-child(3){animation-delay:.24s}#salawatPlay.playing .salawat-wave i:nth-child(4){animation-delay:.36s}#salawatPlay.playing .salawat-wave i:nth-child(5){animation-delay:.48s}#salawatPlay.playing .salawat-wave i:nth-child(6){animation-delay:.6s}#salawatPlay.playing .salawat-wave i:nth-child(7){animation-delay:.72s}
+@keyframes salawatWave{0%,100%{height:6px}50%{height:17px}}
+.salawat-ring{position:relative;width:132px;height:132px;margin:0 auto}
+.salawat-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.salawat-ring circle{fill:none;stroke-width:7}
+.ring-bg{stroke:rgba(201,164,74,.2)}
+.ring-fg{stroke:#D4AF37;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .35s ease}
+.salawat-count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.salawat-count strong{font-size:34px;line-height:1}
+.salawat-count span{font-size:12px;opacity:.8}
+#salawatTap{display:block;width:100%;margin:16px 0 8px;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#E5C158,#B98A2E);color:#231a05;font-family:Cairo,sans-serif;font-size:18px;font-weight:800;cursor:pointer;transition:transform .12s}
+#salawatTap:active{transform:scale(.97)}
+#salawatReset{background:none;border:none;color:#C9A44A;font-family:Cairo,sans-serif;font-size:13px;cursor:pointer;text-decoration:underline}
+.salawat-reminder{margin-top:16px;padding-top:14px;border-top:1px solid rgba(201,164,74,.3);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.salawat-reminder-btns{display:flex;gap:6px}
+.salawat-reminder-btns button{padding:6px 12px;border-radius:999px;border:1px solid rgba(201,164,74,.5);background:transparent;color:inherit;font-family:Cairo,sans-serif;font-weight:700;cursor:pointer}
+.salawat-reminder-btns button.active{background:linear-gradient(135deg,#E5C158,#B98A2E);color:#231a05}
+@media(max-width:640px){#salawatFab{width:62px;height:62px;bottom:14px;inset-inline-end:14px}.salawat-card{padding:18px}}
