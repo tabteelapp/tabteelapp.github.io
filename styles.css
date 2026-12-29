@@ -1209,3 +1209,6 @@ img,video{max-width:100%}
   #daily-tools .dt-verse-actions .dt-btn{font-size:.82rem;gap:6px}
   #daily-tools .dt-verse-actions .dt-btn svg{width:16px;height:16px;flex:none}
 }
+
+/* ===== v102 medallion smaller on mobile ===== */
+@media(max-width:640px){#salawatFab{width:56px;height:56px}}
