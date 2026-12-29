@@ -831,3 +831,15 @@ img,svg,video{max-width:100%}
   .brand .logo-img{width:36px;height:36px;padding:12px 6px;border-radius:10px}
   .brand-name{font-size:19px}
 }
+
+/* ===== v74: professional night header ===== */
+[data-mode="night"] header{background:color-mix(in srgb,var(--deep) 88%,transparent);
+  border-bottom:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.38)}
+[data-theme="emerald"] .brand .logo-img{background:linear-gradient(160deg,#12705A,#06362B)}
+[data-theme="sapphire"] .brand .logo-img{background:linear-gradient(160deg,#1D5C96,#0E2D4C)}
+[data-theme="rose"] .brand .logo-img{background:linear-gradient(160deg,#7A4664,#402939)}
+[data-theme="turquoise"] .brand .logo-img{background:linear-gradient(160deg,#17808F,#0E4D57)}
+[data-theme="obsidian"] .brand .logo-img{background:linear-gradient(160deg,#333338,#17171A)}
+.brand .logo-img{box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.14)}
+[data-mode="night"] .icon-btn,[data-mode="night"] .burger,[data-mode="night"] .lang-cycle{
+  background:rgba(255,255,255,.06);border:1px solid var(--line)}
