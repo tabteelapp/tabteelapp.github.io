@@ -676,3 +676,42 @@ img,svg,video{max-width:100%}
   .tools-showcase{gap:8px}
   .tools-showcase .sq-name{font-size:.72rem;line-height:1.35}
 }
+
+/* ===== v64: luxury day mode ===== */
+[data-mode="day"]{
+  --bg:#FAF6EC;--bg-2:#F1E8D2;--ink:#0E2E24;--muted:rgba(14,46,36,.74);
+  --card:#FFFFFF;--line:rgba(154,116,32,.32);--accent:#9A7420;--gold:#9A7420;--gold-2:#C49A3A;
+  --deep:#EFE3C6;
+}
+[data-mode="day"] body{
+  background:
+    radial-gradient(900px 500px at 85% -5%,rgba(196,154,58,.16),transparent 60%),
+    radial-gradient(800px 480px at 8% 12%,rgba(6,54,43,.08),transparent 60%),
+    linear-gradient(180deg,#FCF9F1,#F6EEDB 55%,#FBF7EC);
+  color:var(--ink);
+}
+[data-mode="day"] header{background:rgba(252,249,241,.88);border-bottom:1px solid rgba(154,116,32,.25);
+  box-shadow:0 10px 34px rgba(14,46,36,.07)}
+[data-mode="day"] .brand{gap:12px}
+[data-mode="day"] .logo-img{background:linear-gradient(145deg,#0B4A3A,#06362B);border-radius:14px;
+  padding:7px 10px;box-sizing:content-box;box-shadow:0 10px 22px rgba(6,54,43,.28),inset 0 0 0 1px rgba(229,193,88,.45)}
+[data-mode="day"] .brand-name{color:#0E2E24;letter-spacing:.2px}
+[data-mode="day"] h1,[data-mode="day"] h2,[data-mode="day"] h3{color:#0E2E24}
+[data-mode="day"] .gold-text,[data-mode="day"] .accent{color:#9A7420}
+[data-mode="day"] .card,[data-mode="day"] .stat,[data-mode="day"] .tool-card,
+[data-mode="day"] .lang-card,[data-mode="day"] .review-card{
+  background:#fff;border:1px solid rgba(154,116,32,.22);
+  box-shadow:0 18px 42px rgba(14,46,36,.08)}
+[data-mode="day"] .card:hover{box-shadow:0 28px 56px rgba(14,46,36,.13)}
+[data-mode="day"] .btn-gold{background:linear-gradient(135deg,#D9B45C,#B98A2E);color:#241A04;
+  box-shadow:0 16px 36px rgba(154,116,32,.32)}
+[data-mode="day"] .btn-ghost{background:#fff;color:#0E2E24;border-color:rgba(14,46,36,.25)}
+[data-mode="day"] .icon-btn,[data-mode="day"] .burger,[data-mode="day"] .lang-cycle{
+  background:#fff;color:#0E2E24;border-color:rgba(154,116,32,.35);
+  box-shadow:0 8px 20px rgba(14,46,36,.07)}
+[data-mode="day"] .theme-menu{background:#fff;border-color:rgba(154,116,32,.3);
+  box-shadow:0 28px 60px rgba(14,46,36,.16)}
+[data-mode="day"] .theme-dot{color:#0E2E24;background:#FBF7EC}
+[data-mode="day"] footer{background:linear-gradient(180deg,transparent,#F1E8D2)}
+[data-mode="day"] .verse{color:#0E2E24}
+[data-mode="day"] input,[data-mode="day"] textarea{background:#fff;color:#0E2E24;border-color:rgba(154,116,32,.35)}
