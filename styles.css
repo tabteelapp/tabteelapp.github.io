@@ -1226,3 +1226,15 @@ img,video{max-width:100%}
   .hero .lead{font-size:1rem}
   .header-in{gap:7px}
 }
+
+/* ===== v105 smaller trio phones + footer start-aligned ===== */
+@media(max-width:640px){
+  .hero-trio{padding:18px 0 26px}
+  .hero-trio .phone.main{width:min(190px,46vw)}
+  .hero-trio .phone.side{width:min(142px,35vw)}
+  .hero-trio .side-r{margin-inline-end:-46px;transform:rotateY(-22deg) rotateZ(3deg) translateX(26px)}
+  .hero-trio .side-l{margin-inline-start:-46px;transform:rotateY(22deg) rotateZ(-3deg) translateX(-26px)}
+  [dir="ltr"] .hero-trio .side-r{transform:rotateY(22deg) rotateZ(-3deg) translateX(-26px)}
+  [dir="ltr"] .hero-trio .side-l{transform:rotateY(-22deg) rotateZ(3deg) translateX(26px)}
+  footer,footer .wrap{text-align:start}
+}
