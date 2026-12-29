@@ -297,7 +297,7 @@
   function initDownloadCount(){
     if (!el("downloadCount")) return;
     fetch("https://abacus.jasoncameron.dev/get/tabteelapp-com/downloads").then(function(r){return r.json();}).then(function(d){
-      if (typeof d.value==="number") { downloadCountVal=d.value; renderDownloadCount(); }
+      downloadCountVal = (typeof d.value==="number") ? d.value : 0; renderDownloadCount();
     }).catch(function(){});
   }
   function buildDownload() {
