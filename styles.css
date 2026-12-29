@@ -1155,3 +1155,7 @@ img,svg,video{max-width:100%}
   .header-in .burger{margin-inline-start:auto}
   .lang-cycle{width:40px;height:40px}
 }
+
+/* ===== v95 hero text never clipped ===== */
+.hero .sub,.hero p{max-width:100%;overflow-wrap:break-word}
+@media(max-width:640px){.hero .wrap{padding-inline:20px}}
