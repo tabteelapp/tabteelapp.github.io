@@ -1096,3 +1096,15 @@ img,svg,video{max-width:100%}
 #daily-tools .dt-prayer-card{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,transparent),color-mix(in srgb,var(--bg) 42%,transparent))}
 [data-mode="day"] #daily-tools .dt-prayer-card{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(250,245,232,.82))}
 #daily-tools .dt-prayer-card::after{opacity:.03}
+
+/* ===== v91 animated hourglass occasion pill ===== */
+.dt-occasion{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.dt-hourglass{display:inline-flex;width:24px;height:24px;color:#7a5a12;animation:hgFlip 4.5s ease-in-out infinite;transform-origin:50% 50%}
+.dt-hourglass svg{width:100%;height:100%;overflow:visible}
+.hg-sand-stream{animation:hgStream 1s linear infinite}
+.hg-sand-top{transform-origin:12px 8px;animation:hgTop 4.5s ease-in-out infinite}
+.hg-sand-bottom{transform-origin:12px 18px;animation:hgBottom 4.5s ease-in-out infinite}
+@keyframes hgFlip{0%,72%{transform:rotate(0deg)}88%,100%{transform:rotate(180deg)}}
+@keyframes hgStream{to{stroke-dashoffset:-3.4}}
+@keyframes hgTop{0%{transform:scaleY(1);opacity:1}68%{transform:scaleY(.15);opacity:.55}72%,100%{transform:scaleY(1);opacity:1}}
+@keyframes hgBottom{0%{transform:scaleY(.25);opacity:.6}68%{transform:scaleY(1);opacity:1}72%,100%{transform:scaleY(.25);opacity:.6}}

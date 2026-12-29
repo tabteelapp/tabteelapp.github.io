@@ -8,7 +8,7 @@
   }
   var L = {
     ar: { title: "أدوات تبتيل اليومية", sub: "نفحات يومية من تطبيق تبتيل — التاريخ الهجري، مواقيت الصلاة، آية اليوم وإذاعة القرآن.",
-      hijri: "التاريخ الهجري اليوم", nextOcc: "أقرب مناسبة", daysLeft: function (n) { return n === 0 ? "اليوم!" : "بعد " + n + " يوماً"; },
+      hijri: "التاريخ الهجري اليوم", nextOcc: "أقرب مناسبة", daysLeft: function (n) { return n === 0 ? "اليوم!" : n + " يوم"; }, remain: "باقي على",
       ramadan: "شهر رمضان المبارك", fitr: "عيد الفطر", arafah: "يوم عرفة", adha: "عيد الأضحى", occShort: { ramadan: "رمضان", fitr: "عيد الفطر", arafah: "يوم عرفة", adha: "عيد الأضحى" }, live: "مباشر", saudiShort: "السعودية", cairoShort: "القاهرة",
       prayer: "مواقيت الصلاة", nextPrayer: "الصلاة القادمة", myLoc: "تحديد موقعي", loading: "جارٍ تحميل المواقيت…",
       prayerErr: "تعذّر تحميل المواقيت، حاول مرة أخرى.", prayerFoot: "للأذان الكامل وودجات الشاشة — حمّل تبتيل",
@@ -17,7 +17,7 @@
       radio: "إذاعة القرآن الكريم", zakatCard: "حاسبة الزكاة", zakatSub: "احسب زكاة مالك وذهبك بسعر الذهب الحي، واعرف هل بلغ مالك النصاب.", zakatCta: "احسب زكاتك الآن", saudi: "إذاعة السعودية", cairo: "إذاعة القاهرة", play: "تشغيل", stop: "إيقاف", playing: "يُبث الآن",
       cities: ["مكة المكرمة", "المدينة المنورة", "الرياض", "القاهرة", "دبي", "إسطنبول", "باريس", "لندن", "كراتشي"] },
     en: { title: "Tabteel Daily Tools", sub: "Daily blessings from Tabteel — Hijri date, prayer times, verse of the day and Quran radio.",
-      hijri: "Today's Hijri date", nextOcc: "Nearest occasion", daysLeft: function (n) { return n === 0 ? "Today!" : "in " + n + " days"; },
+      hijri: "Today's Hijri date", nextOcc: "Nearest occasion", daysLeft: function (n) { return n === 0 ? "Today!" : n + " days"; }, remain: "Until",
       ramadan: "Ramadan", fitr: "Eid al-Fitr", arafah: "Day of Arafah", adha: "Eid al-Adha", occShort: { ramadan: "Ramadan", fitr: "Eid al-Fitr", arafah: "Arafah", adha: "Eid al-Adha" }, live: "Live", saudiShort: "Saudi", cairoShort: "Cairo",
       prayer: "Prayer Times", nextPrayer: "Next prayer", myLoc: "Use my location", loading: "Loading prayer times…",
       prayerErr: "Could not load prayer times, please try again.", prayerFoot: "Full adhan & widgets — get Tabteel",
@@ -26,7 +26,7 @@
       radio: "Quran Radio", zakatCard: "Zakat Calculator", zakatSub: "Calculate zakat on your money and gold at live gold prices, and check the nisab.", zakatCta: "Calculate your zakat", saudi: "Saudi Quran Radio", cairo: "Cairo Quran Radio", play: "Play", stop: "Stop", playing: "Now playing",
       cities: ["Makkah", "Madinah", "Riyadh", "Cairo", "Dubai", "Istanbul", "Paris", "London", "Karachi"] },
     fr: { title: "Outils quotidiens Tabteel", sub: "Bienfaits quotidiens de Tabteel — date hégirienne, horaires de prière, verset du jour et radio du Coran.",
-      hijri: "Date hégirienne du jour", nextOcc: "Prochaine occasion", daysLeft: function (n) { return n === 0 ? "Aujourd'hui !" : "dans " + n + " jours"; },
+      hijri: "Date hégirienne du jour", nextOcc: "Prochaine occasion", daysLeft: function (n) { return n === 0 ? "Aujourd'hui !" : n + " jours"; }, remain: "Avant",
       ramadan: "Ramadan", fitr: "Aïd al-Fitr", arafah: "Jour d'Arafat", adha: "Aïd al-Adha", occShort: { ramadan: "Ramadan", fitr: "Aïd al-Fitr", arafah: "Arafat", adha: "Aïd al-Adha" }, live: "En direct", saudiShort: "Saoudienne", cairoShort: "Le Caire",
       prayer: "Horaires de prière", nextPrayer: "Prochaine prière", myLoc: "Ma position", loading: "Chargement des horaires…",
       prayerErr: "Impossible de charger les horaires, réessayez.", prayerFoot: "Adhan complet & widgets — Tabteel",
@@ -35,7 +35,7 @@
       radio: "Radio du Coran", zakatCard: "Calculateur de Zakat", zakatSub: "Calculez la zakat de votre argent et de votre or au prix de l'or en direct.", zakatCta: "Calculer votre zakat", saudi: "Radio saoudienne", cairo: "Radio du Caire", play: "Écouter", stop: "Arrêter", playing: "En cours",
       cities: ["La Mecque", "Médine", "Riyad", "Le Caire", "Dubaï", "Istanbul", "Paris", "Londres", "Karachi"] },
     ur: { title: "تبتیل کے روزمرہ اوزار", sub: "تبتیل کی روزانہ برکتیں — ہجری تاریخ، نماز کے اوقات، آج کی آیت اور قرآن ریڈیو۔",
-      hijri: "آج کی ہجری تاریخ", nextOcc: "قریب ترین موقع", daysLeft: function (n) { return n === 0 ? "آج!" : n + " دن بعد"; },
+      hijri: "آج کی ہجری تاریخ", nextOcc: "قریب ترین موقع", daysLeft: function (n) { return n === 0 ? "آج!" : n + " دن"; }, remain: "باقی",
       ramadan: "ماہِ رمضان", fitr: "عید الفطر", arafah: "یومِ عرفہ", adha: "عید الاضحیٰ", occShort: { ramadan: "رمضان", fitr: "عید الفطر", arafah: "یومِ عرفہ", adha: "عید الاضحیٰ" }, live: "براہ راست", saudiShort: "سعودی", cairoShort: "قاہرہ",
       prayer: "نماز کے اوقات", nextPrayer: "اگلی نماز", myLoc: "میرا مقام", loading: "اوقات لوڈ ہو رہے ہیں…",
       prayerErr: "اوقات لوڈ نہیں ہو سکے، دوبارہ کوشش کریں۔", prayerFoot: "مکمل اذان و وِجٹس — تبتیل ڈاؤن لوڈ کریں",
@@ -78,7 +78,7 @@
         }
       }
       if (found && el("dtOccasion")) {
-        el("dtOccasion").textContent = (t().occShort[found.k] || t()[found.k]) + " " + t().daysLeft(found.days);
+        el("dtOccasion").textContent = found.days === 0 ? (t().occShort[found.k] || t()[found.k]) + " " + t().daysLeft(0) : t().remain + " " + (t().occShort[found.k] || t()[found.k]) + " " + t().daysLeft(found.days);
       }
     } catch (e) {}
   }
