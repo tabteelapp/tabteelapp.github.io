@@ -62,7 +62,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=86">
+<link rel="stylesheet" href="styles.css?v=87">
 </head>
 <body>
 
@@ -219,42 +219,54 @@
       </div>
       <div class="dt-grid">
         <div class="dt-card dt-hijri reveal">
-          <h3 id="dtHijriTitle"></h3>
-          <p class="dt-hijri-date" id="dtHijriDate"></p>
+          <span class="dt-hijri-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/><path d="M17.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg></span>
+          <div class="dt-hijri-main">
+            <h3 id="dtHijriTitle"></h3>
+            <p class="dt-hijri-date" id="dtHijriDate"></p>
+          </div>
           <p class="dt-occasion" id="dtOccasion"></p>
         </div>
-        <div class="dt-card reveal">
+        <div class="dt-card dt-prayer-card reveal">
           <h3 id="dtPrayerTitle"></h3>
-          <div class="dt-row">
+          <div class="dt-topbar">
             <select id="dtCity" aria-label="City"></select>
             <button id="dtLocate" type="button"></button>
           </div>
-          <p class="dt-countdown" id="dtCountdown"></p>
+          <div class="dt-next-strip">
+            <div class="dt-next-info"><span class="dt-next-label" id="dtNextLabel"></span><strong class="dt-next-name" id="dtNextName"></strong></div>
+            <span class="dt-countdown" id="dtCountdown"></span>
+            <span class="dt-progress"><i id="dtProgressFill"></i></span>
+          </div>
           <div class="dt-prayer-grid" id="dtPrayerGrid"></div>
           <p class="dt-status" id="dtPrayerStatus"></p>
           <a class="dt-foot" id="dtPrayerFoot" href="#download"></a>
         </div>
-        <div class="dt-card reveal">
+        <div class="dt-card dt-verse-card reveal">
           <h3 id="dtVerseTitle"></h3>
+          <div class="dt-ornament" aria-hidden="true"><i></i><span>◆</span><i></i></div>
           <p class="dt-verse" dir="rtl" id="dtVerse"></p>
-          <p class="dt-verse-ref" id="dtVerseRef"></p>
+          <p class="dt-verse-ref"><span id="dtVerseRef"></span></p>
+          <div class="dt-ornament" aria-hidden="true"><i></i><span>◆</span><i></i></div>
           <p class="dt-tafsir" id="dtVerseTafsir"></p>
-          <div class="dt-row">
+          <div class="dt-verse-actions">
             <button id="dtVerseWa" type="button" class="dt-btn"></button>
             <button id="dtVerseCopy" type="button" class="dt-btn ghost"></button>
           </div>
         </div>
-        <div class="dt-card reveal">
+        <div class="dt-card dt-radio-card reveal">
           <h3 id="dtRadioTitle"></h3>
-          <div class="dt-row">
+          <div class="dt-segmented" role="group">
             <button id="dtStationSaudi" type="button" class="dt-chip active"></button>
             <button id="dtStationCairo" type="button" class="dt-chip"></button>
           </div>
           <div class="dt-radio-row">
-            <button id="dtRadioPlay" type="button" class="dt-btn"></button>
-            <span class="dt-wave" id="dtRadioWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <button id="dtRadioPlay" type="button" class="dt-play-btn" aria-label="Play"></button>
+            <div class="dt-radio-meta">
+              <p class="dt-radio-station" id="dtRadioStation"></p>
+              <p class="dt-status dt-radio-now" id="dtRadioNow"></p>
+            </div>
+            <span class="dt-wave" id="dtRadioWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </div>
-          <p class="dt-status" id="dtRadioNow"></p>
         </div>
       </div>
     </div>
@@ -399,14 +411,14 @@
   <div class="salawat-reminder"><span id="salawatReminderLabel"></span><div class="salawat-reminder-btns"><button data-min="0" id="salawatOff"></button><button data-min="1" class="active">1</button><button data-min="2">2</button><button data-min="3">3</button><button data-min="4">4</button><button data-min="5">5</button><button data-min="10">10</button></div></div>
  </div>
 </div>
-<script src="salawat-assets.js?v=86"></script>
-<script src="config.js?v=86"></script>
-<script src="i18n.js?v=86"></script>
-<script src="screens-i18n.js?v=86"></script>
-<script src="covers.js?v=86"></script>
-<script src="theme-screens.js?v=86"></script>
-<script src="mushaf-colors.js?v=86"></script>
-<script src="app.js?v=86"></script>
-<script src="daily-tools.js?v=86"></script>
+<script src="salawat-assets.js?v=87"></script>
+<script src="config.js?v=87"></script>
+<script src="i18n.js?v=87"></script>
+<script src="screens-i18n.js?v=87"></script>
+<script src="covers.js?v=87"></script>
+<script src="theme-screens.js?v=87"></script>
+<script src="mushaf-colors.js?v=87"></script>
+<script src="app.js?v=87"></script>
+<script src="daily-tools.js?v=87"></script>
 </body>
 </html>

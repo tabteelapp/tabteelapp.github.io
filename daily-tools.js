@@ -8,43 +8,52 @@
   }
   var L = {
     ar: { title: "أدوات تبتيل اليومية", sub: "نفحات يومية من تطبيق تبتيل — التاريخ الهجري، مواقيت الصلاة، آية اليوم وإذاعة القرآن.",
-      hijri: "التاريخ الهجري اليوم", nextOcc: "أقرب مناسبة", daysLeft: function (n) { return n === 0 ? "اليوم!" : "بعد " + n + " يوم"; },
-      ramadan: "شهر رمضان المبارك", fitr: "عيد الفطر", arafah: "يوم عرفة", adha: "عيد الأضحى",
+      hijri: "التاريخ الهجري اليوم", nextOcc: "أقرب مناسبة", daysLeft: function (n) { return n === 0 ? "اليوم!" : "بعد " + n + " يوماً"; },
+      ramadan: "شهر رمضان المبارك", fitr: "عيد الفطر", arafah: "يوم عرفة", adha: "عيد الأضحى", occShort: { ramadan: "رمضان", fitr: "عيد الفطر", arafah: "يوم عرفة", adha: "عيد الأضحى" }, live: "مباشر", saudiShort: "السعودية", cairoShort: "القاهرة",
       prayer: "مواقيت الصلاة", nextPrayer: "الصلاة القادمة", myLoc: "تحديد موقعي", loading: "جارٍ تحميل المواقيت…",
-      prayerErr: "تعذّر تحميل المواقيت، حاول مرة أخرى.", prayerFoot: "للأذان الكامل وودجات الشاشة — حمّل تطبيق تبتيل",
+      prayerErr: "تعذّر تحميل المواقيت، حاول مرة أخرى.", prayerFoot: "للأذان الكامل وودجات الشاشة — حمّل تبتيل",
       fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء",
       verse: "آية اليوم", shareWa: "مشاركة على واتساب", copy: "نسخ الآية", copied: "تم النسخ ✓",
       radio: "إذاعة القرآن الكريم", saudi: "إذاعة السعودية", cairo: "إذاعة القاهرة", play: "تشغيل", stop: "إيقاف", playing: "يُبث الآن",
       cities: ["مكة المكرمة", "المدينة المنورة", "الرياض", "القاهرة", "دبي", "إسطنبول", "باريس", "لندن", "كراتشي"] },
     en: { title: "Tabteel Daily Tools", sub: "Daily blessings from Tabteel — Hijri date, prayer times, verse of the day and Quran radio.",
       hijri: "Today's Hijri date", nextOcc: "Nearest occasion", daysLeft: function (n) { return n === 0 ? "Today!" : "in " + n + " days"; },
-      ramadan: "Ramadan", fitr: "Eid al-Fitr", arafah: "Day of Arafah", adha: "Eid al-Adha",
+      ramadan: "Ramadan", fitr: "Eid al-Fitr", arafah: "Day of Arafah", adha: "Eid al-Adha", occShort: { ramadan: "Ramadan", fitr: "Eid al-Fitr", arafah: "Arafah", adha: "Eid al-Adha" }, live: "Live", saudiShort: "Saudi", cairoShort: "Cairo",
       prayer: "Prayer Times", nextPrayer: "Next prayer", myLoc: "Use my location", loading: "Loading prayer times…",
-      prayerErr: "Could not load prayer times, please try again.", prayerFoot: "For full adhan and home-screen widgets — download Tabteel",
+      prayerErr: "Could not load prayer times, please try again.", prayerFoot: "Full adhan & widgets — get Tabteel",
       fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha",
       verse: "Verse of the Day", shareWa: "Share on WhatsApp", copy: "Copy verse", copied: "Copied ✓",
       radio: "Quran Radio", saudi: "Saudi Quran Radio", cairo: "Cairo Quran Radio", play: "Play", stop: "Stop", playing: "Now playing",
       cities: ["Makkah", "Madinah", "Riyadh", "Cairo", "Dubai", "Istanbul", "Paris", "London", "Karachi"] },
     fr: { title: "Outils quotidiens Tabteel", sub: "Bienfaits quotidiens de Tabteel — date hégirienne, horaires de prière, verset du jour et radio du Coran.",
       hijri: "Date hégirienne du jour", nextOcc: "Prochaine occasion", daysLeft: function (n) { return n === 0 ? "Aujourd'hui !" : "dans " + n + " jours"; },
-      ramadan: "Ramadan", fitr: "Aïd al-Fitr", arafah: "Jour d'Arafat", adha: "Aïd al-Adha",
+      ramadan: "Ramadan", fitr: "Aïd al-Fitr", arafah: "Jour d'Arafat", adha: "Aïd al-Adha", occShort: { ramadan: "Ramadan", fitr: "Aïd al-Fitr", arafah: "Arafat", adha: "Aïd al-Adha" }, live: "En direct", saudiShort: "Saoudienne", cairoShort: "Le Caire",
       prayer: "Horaires de prière", nextPrayer: "Prochaine prière", myLoc: "Ma position", loading: "Chargement des horaires…",
-      prayerErr: "Impossible de charger les horaires, réessayez.", prayerFoot: "Pour l'adhan complet et les widgets — téléchargez Tabteel",
+      prayerErr: "Impossible de charger les horaires, réessayez.", prayerFoot: "Adhan complet & widgets — Tabteel",
       fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha",
       verse: "Verset du jour", shareWa: "Partager sur WhatsApp", copy: "Copier le verset", copied: "Copié ✓",
       radio: "Radio du Coran", saudi: "Radio saoudienne", cairo: "Radio du Caire", play: "Écouter", stop: "Arrêter", playing: "En cours",
       cities: ["La Mecque", "Médine", "Riyad", "Le Caire", "Dubaï", "Istanbul", "Paris", "Londres", "Karachi"] },
     ur: { title: "تبتیل کے روزمرہ اوزار", sub: "تبتیل کی روزانہ برکتیں — ہجری تاریخ، نماز کے اوقات، آج کی آیت اور قرآن ریڈیو۔",
       hijri: "آج کی ہجری تاریخ", nextOcc: "قریب ترین موقع", daysLeft: function (n) { return n === 0 ? "آج!" : n + " دن بعد"; },
-      ramadan: "ماہِ رمضان", fitr: "عید الفطر", arafah: "یومِ عرفہ", adha: "عید الاضحیٰ",
+      ramadan: "ماہِ رمضان", fitr: "عید الفطر", arafah: "یومِ عرفہ", adha: "عید الاضحیٰ", occShort: { ramadan: "رمضان", fitr: "عید الفطر", arafah: "یومِ عرفہ", adha: "عید الاضحیٰ" }, live: "براہ راست", saudiShort: "سعودی", cairoShort: "قاہرہ",
       prayer: "نماز کے اوقات", nextPrayer: "اگلی نماز", myLoc: "میرا مقام", loading: "اوقات لوڈ ہو رہے ہیں…",
-      prayerErr: "اوقات لوڈ نہیں ہو سکے، دوبارہ کوشش کریں۔", prayerFoot: "مکمل اذان اور ہوم اسکرین وِجٹس کے لیے — تبتیل ڈاؤن لوڈ کریں",
+      prayerErr: "اوقات لوڈ نہیں ہو سکے، دوبارہ کوشش کریں۔", prayerFoot: "مکمل اذان و وِجٹس — تبتیل ڈاؤن لوڈ کریں",
       fajr: "فجر", dhuhr: "ظہر", asr: "عصر", maghrib: "مغرب", isha: "عشاء",
       verse: "آج کی آیت", shareWa: "واٹس ایپ پر بانٹیں", copy: "آیت کاپی کریں", copied: "کاپی ہو گیا ✓",
       radio: "قرآن ریڈیو", saudi: "سعودی قرآن ریڈیو", cairo: "قاہرہ قرآن ریڈیو", play: "چلائیں", stop: "روکیں", playing: "ابھی چل رہا ہے",
       cities: ["مکہ مکرمہ", "مدینہ منورہ", "ریاض", "قاہرہ", "دبئی", "استنبول", "پیرس", "لندن", "کراچی"] }
   };
   function t() { return L[lang()] || L.ar; }
+  var ICON = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dt-arrow"><path d="M7 17L17 7M9 7h8v8"/></svg>'
+  };
+
 
   // ---------- Hijri ----------
   function hijriParts(date) {
@@ -69,7 +78,7 @@
         }
       }
       if (found && el("dtOccasion")) {
-        el("dtOccasion").textContent = t().nextOcc + ": " + t()[found.k] + " — " + t().daysLeft(found.days);
+        el("dtOccasion").textContent = (t().occShort[found.k] || t()[found.k]) + " " + t().daysLeft(found.days);
       }
     } catch (e) {}
   }
@@ -123,12 +132,25 @@
       div.querySelector("b").textContent = String(prayerData[k] || "").slice(0, 5);
       grid.appendChild(div);
     });
+    var prevDate;
+    if (nextIdx > 0) prevDate = times[nextIdx - 1];
+    else if (nextDate > times[0]) prevDate = times[4];
+    else prevDate = new Date(times[4].getTime() - 86400000);
+    var lbl = el("dtNextLabel"); if (lbl) lbl.textContent = t().nextPrayer;
+    var nm = el("dtNextName"); if (nm) nm.textContent = labels[nextIdx];
     function tick() {
       var cd = el("dtCountdown"); if (!cd) return;
-      var diff = Math.max(0, nextDate - new Date());
+      var nowMs = Date.now();
+      var diff = Math.max(0, nextDate - nowMs);
       var h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
       function p(n) { return (n < 10 ? "0" : "") + n; }
-      cd.textContent = t().nextPrayer + ": " + labels[nextIdx] + " — " + p(h) + ":" + p(m) + ":" + p(s);
+      cd.textContent = p(h) + ":" + p(m) + ":" + p(s);
+      var fill = el("dtProgressFill");
+      if (fill) {
+        var span = Math.max(1, nextDate - prevDate);
+        var pct = Math.min(100, Math.max(0, (nowMs - prevDate) / span * 100));
+        fill.style.width = pct.toFixed(2) + "%";
+      }
       if (diff <= 0) renderPrayer();
     }
     tick();
@@ -210,7 +232,7 @@
       window.open("https://wa.me/?text=" + encodeURIComponent(verseShareText()), "_blank", "noopener");
     });
     if (cp) cp.addEventListener("click", function () {
-      var done = function () { cp.textContent = t().copied; setTimeout(renderLabels, 1800); };
+      var done = function () { cp.innerHTML = ICON.copy + "<span></span>"; cp.querySelector("span").textContent = t().copied; setTimeout(renderLabels, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(verseShareText()).then(done).catch(function () {});
     });
   }
@@ -221,9 +243,12 @@
   function renderRadio() {
     var play = el("dtRadioPlay"), wave = el("dtRadioWave"), now = el("dtRadioNow");
     var isPlaying = radioAudio && !radioAudio.paused;
-    if (play) play.textContent = isPlaying ? "⏸ " + t().stop : "▶ " + t().play;
+    if (play) { play.innerHTML = isPlaying ? ICON.pause : ICON.play; play.setAttribute("aria-label", isPlaying ? t().stop : t().play); play.classList.toggle("playing", !!isPlaying); }
     if (wave) wave.classList.toggle("playing", !!isPlaying);
-    if (now) now.textContent = isPlaying ? t().playing + ": " + (radioStation === "saudi" ? t().saudi : t().cairo) : "";
+    var stName = el("dtRadioStation");
+    if (stName) stName.textContent = radioStation === "saudi" ? t().saudi : t().cairo;
+    if (now) now.innerHTML = isPlaying ? '<span class="dt-live-dot"></span><span></span>' : "";
+    if (now && isPlaying) now.querySelector("span:last-child").textContent = t().live;
     ["saudi", "cairo"].forEach(function (k) {
       var b = el(k === "saudi" ? "dtStationSaudi" : "dtStationCairo");
       if (b) b.classList.toggle("active", radioStation === k);
@@ -259,10 +284,13 @@
   function renderLabels() {
     setText("dtTitle", t().title); setText("dtTitleH", t().title); setText("dtSub", t().sub);
     setText("dtHijriTitle", t().hijri);
-    setText("dtPrayerTitle", t().prayer); setText("dtLocate", "📍 " + t().myLoc);
-    setText("dtPrayerFoot", t().prayerFoot);
-    setText("dtVerseTitle", t().verse); setText("dtVerseWa", t().shareWa); setText("dtVerseCopy", t().copy);
-    setText("dtRadioTitle", t().radio); setText("dtStationSaudi", t().saudi); setText("dtStationCairo", t().cairo);
+    setText("dtPrayerTitle", t().prayer);
+    var loc = el("dtLocate"); if (loc) loc.innerHTML = ICON.pin + "<span></span>", loc.querySelector("span").textContent = t().myLoc;
+    var foot = el("dtPrayerFoot"); if (foot) foot.innerHTML = "<span></span>" + ICON.arrow, foot.querySelector("span").textContent = t().prayerFoot;
+    setText("dtVerseTitle", t().verse);
+    var waB = el("dtVerseWa"); if (waB) waB.innerHTML = ICON.wa + "<span></span>", waB.querySelector("span").textContent = t().shareWa;
+    var cpB = el("dtVerseCopy"); if (cpB) cpB.innerHTML = ICON.copy + "<span></span>", cpB.querySelector("span").textContent = t().copy;
+    setText("dtRadioTitle", t().radio); setText("dtStationSaudi", t().saudiShort); setText("dtStationCairo", t().cairoShort);
     renderHijri(); renderVerse(); renderRadio();
     if (prayerData) renderPrayer();
     if (initPrayer.fillCities) initPrayer.fillCities();
