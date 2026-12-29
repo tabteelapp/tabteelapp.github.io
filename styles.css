@@ -1243,3 +1243,7 @@ img,video{max-width:100%}
 @media(max-width:640px){
   .hero-trio{transform:scale(.84);transform-origin:center top;margin-bottom:-56px}
 }
+
+/* ===== v107 footer contact column white ===== */
+.footer-grid>div:last-child ul a,.footer-grid>div:last-child .footer-domain a{color:#fff!important}
+[data-mode="day"] .footer-grid>div:last-child ul a,[data-mode="day"] .footer-grid>div:last-child .footer-domain a{color:var(--p,#06362B)!important}
