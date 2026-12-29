@@ -920,3 +920,6 @@ img,svg,video{max-width:100%}
 
 /* v78 salawat badge inside */
 #salawatBadge{top:1px;inset-inline-end:1px}
+
+/* v79 salawat header logo */
+.salawat-logo{width:52px;height:52px;border-radius:14px;padding:0;background:none;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.35);flex:none}
