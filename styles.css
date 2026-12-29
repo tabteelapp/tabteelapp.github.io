@@ -715,3 +715,19 @@ img,svg,video{max-width:100%}
 [data-mode="day"] footer{background:linear-gradient(180deg,transparent,#F1E8D2)}
 [data-mode="day"] .verse{color:#0E2E24}
 [data-mode="day"] input,[data-mode="day"] textarea{background:#fff;color:#0E2E24;border-color:rgba(154,116,32,.35)}
+
+/* ===== v65: day mode follows active theme ===== */
+[data-mode="day"][data-theme="emerald"]{--ink:#0E2E24;--muted:rgba(14,46,36,.74);--accent:#0B6B4F;--gold:#9A7420;--gold-2:#C49A3A;--line:rgba(11,107,79,.28);--bg:#FAF8F2;--bg-2:#EAF3EE}
+[data-mode="day"][data-theme="sapphire"]{--ink:#102A44;--muted:rgba(16,42,68,.74);--accent:#17548F;--gold:#17548F;--gold-2:#2E7CC4;--line:rgba(23,84,143,.28);--bg:#F7FAFD;--bg-2:#E7F0F9}
+[data-mode="day"][data-theme="rose"]{--ink:#3E2233;--muted:rgba(62,34,51,.74);--accent:#9C4A6E;--gold:#9C4A6E;--gold-2:#C47195;--line:rgba(156,74,110,.28);--bg:#FCF7F9;--bg-2:#F6E9EF}
+[data-mode="day"][data-theme="turquoise"]{--ink:#0B333B;--muted:rgba(11,51,59,.74);--accent:#0E7C8C;--gold:#0E7C8C;--gold-2:#1AA3B5;--line:rgba(14,124,140,.28);--bg:#F6FBFB;--bg-2:#E4F3F4}
+[data-mode="day"][data-theme="obsidian"]{--ink:#17171A;--muted:rgba(23,23,26,.72);--accent:#8A6D1F;--gold:#8A6D1F;--gold-2:#B98A2E;--line:rgba(138,109,31,.32);--bg:#FAF9F6;--bg-2:#EFEDE6}
+[data-mode="day"] body{background:linear-gradient(180deg,#FFFFFF,var(--bg) 45%,var(--bg-2))}
+[data-mode="day"] h1,[data-mode="day"] h2,[data-mode="day"] h3,[data-mode="day"] .brand-name{color:var(--ink)}
+[data-mode="day"][data-theme="emerald"] .logo-img{background:linear-gradient(145deg,#0B4A3A,#06362B)}
+[data-mode="day"][data-theme="sapphire"] .logo-img{background:linear-gradient(145deg,#17548F,#0E2D4C)}
+[data-mode="day"][data-theme="rose"] .logo-img{background:linear-gradient(145deg,#7A3A56,#402939)}
+[data-mode="day"][data-theme="turquoise"] .logo-img{background:linear-gradient(145deg,#11616E,#0E4D57)}
+[data-mode="day"][data-theme="obsidian"] .logo-img{background:linear-gradient(145deg,#2A2A2E,#141416)}
+[data-mode="day"] .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#fff}
+[data-mode="day"][data-theme="emerald"] .btn-gold,[data-mode="day"][data-theme="obsidian"] .btn-gold{color:#241A04}
