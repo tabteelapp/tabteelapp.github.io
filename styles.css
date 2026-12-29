@@ -808,3 +808,11 @@ img,svg,video{max-width:100%}
 /* ===== v71: plain square logo, no gold frame ===== */
 .logo-shine{padding:0;background:none;box-shadow:0 24px 54px rgba(0,0,0,.28)}
 .logo-shine .app-icon-big{border-radius:30px;box-shadow:none}
+
+/* ===== v72: logo proportions like official icon ===== */
+.logo-shine .app-icon-big{padding:44px 24px}
+[data-theme="emerald"] .app-icon-big{background:linear-gradient(160deg,#0B4A3A,#04231B)}
+[data-theme="sapphire"] .app-icon-big{background:linear-gradient(160deg,#123A63,#081E34)}
+[data-theme="rose"] .app-icon-big{background:linear-gradient(160deg,#52344A,#2B1B27)}
+[data-theme="turquoise"] .app-icon-big{background:linear-gradient(160deg,#11616E,#08333B)}
+[data-theme="obsidian"] .app-icon-big{background:linear-gradient(160deg,#1D1D20,#0B0B0C)}
