@@ -663,3 +663,16 @@ img,svg,video{max-width:100%}
 [data-mode="day"] body{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
 [data-mode="day"] .brand-name{color:#17352B}
 @media(max-width:640px){.icon-btn{width:38px;height:38px}}
+
+/* ===== v63: day mode contrast + tools grid fit ===== */
+[data-mode="day"]{--bg:#FBF7EE;--bg-2:#F3EAD6;--ink:#123128;--muted:rgba(18,49,40,.78);
+  --card:#FFFFFF;--line:rgba(138,109,31,.4);--accent:#8A6D1F;--gold:#8A6D1F;--deep:#EDE2C8}
+[data-mode="day"] .logo-img{background:#06362B;border-radius:12px;padding:5px 7px;box-sizing:content-box}
+[data-mode="day"] .icon-btn,[data-mode="day"] .burger,[data-mode="day"] .lang-cycle{color:#8A6D1F;background:#fff}
+[data-mode="day"] .eyebrow,[data-mode="day"] .kicker{color:#8A6D1F}
+.tools-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tools-showcase>*{min-width:0}
+@media(max-width:640px){
+  .tools-showcase{gap:8px}
+  .tools-showcase .sq-name{font-size:.72rem;line-height:1.35}
+}
