@@ -1174,3 +1174,8 @@ img,svg,video{max-width:100%}
 /* ===== v98 header controls grouped beside language ===== */
 @media(max-width:860px){.header-in .burger{margin-inline-start:0}}
 .header-in .brand{margin-inline-end:auto}
+
+/* ===== v99 language globe + code ===== */
+.lang-cycle{width:auto;height:42px;padding:0 14px;border-radius:999px;gap:7px}
+.lang-code{font-weight:900;font-size:.82rem;letter-spacing:.6px;line-height:1}
+@media(max-width:860px){.lang-cycle{height:40px;padding:0 12px}}
