@@ -2,7 +2,7 @@
 const TABTEEL_I18N = {
 ar: {
   dir:"rtl", langName:"العربية",
-  nav_home:"الرئيسية", nav_features:"المميزات", nav_tools:"الأدوات", nav_video:"الفيديو", nav_download:"التحميل", nav_privacy:"الخصوصية", nav_sources:"المصادر",
+  nav_home:"الرئيسية", nav_features:"المميزات", nav_tools:"الأدوات", nav_video:"الفيديو", nav_download:"التحميل", nav_privacy:"الخصوصية", nav_sources:"المصادر", nav_zakat:"حاسبة الزكاة",
   hero_badge:"مجاني بالكامل • بدون إعلانات • صدقة جارية",
   hero_title:"رفيقك الإسلامي الشامل<br><span>للقرآن والصلاة والأذكار</span>",
   hero_sub:"مواقيت صلاة دقيقة، مصحف كامل، أذكار وأدعية موثّقة، إذاعات إسلامية مباشرة، قصص الأنبياء، ومراجعة حفظ بصوتك — كل ذلك في تطبيق واحد هادئ وأنيق بأربع لغات.",
@@ -73,7 +73,7 @@ ar: {
 },
 en: {
   dir:"ltr", langName:"English",
-  nav_home:"Home", nav_features:"Features", nav_tools:"Tools", nav_video:"Video", nav_download:"Download", nav_privacy:"Privacy", nav_sources:"Sources",
+  nav_home:"Home", nav_features:"Features", nav_tools:"Tools", nav_video:"Video", nav_download:"Download", nav_privacy:"Privacy", nav_sources:"Sources", nav_zakat:"Zakat Calculator",
   hero_badge:"Completely free • Ad-free • Sadaqah jariyah",
   hero_title:"Your complete Islamic companion<br><span>for Quran, prayer & adhkar</span>",
   hero_sub:"Precise prayer times, the full Mushaf, authenticated adhkar and duas, live Islamic radio, stories of the Prophets, and voice-based memorization review — in one calm, elegant app in four languages.",
@@ -144,7 +144,7 @@ en: {
 },
 fr: {
   dir:"ltr", langName:"Français",
-  nav_home:"Accueil", nav_features:"Fonctionnalités", nav_tools:"Outils", nav_video:"Vidéo", nav_download:"Télécharger", nav_privacy:"Confidentialité", nav_sources:"Sources",
+  nav_home:"Accueil", nav_features:"Fonctionnalités", nav_tools:"Outils", nav_video:"Vidéo", nav_download:"Télécharger", nav_privacy:"Confidentialité", nav_sources:"Sources", nav_zakat:"Calculateur de Zakat",
   hero_badge:"Entièrement gratuit • Sans publicité • Sadaqah jariyah",
   hero_title:"Votre compagnon islamique complet<br><span>pour le Coran, la prière et les adhkar</span>",
   hero_sub:"Horaires de prière précis, le Mushaf complet, des adhkar et invocations authentifiés, la radio islamique en direct, les histoires des Prophètes et la révision de mémorisation à voix haute — dans une application calme et élégante en quatre langues.",
@@ -215,7 +215,7 @@ fr: {
 },
 ur: {
   dir:"rtl", langName:"اردو",
-  nav_home:"ہوم", nav_features:"خصوصیات", nav_tools:"اوزار", nav_video:"ویڈیو", nav_download:"ڈاؤن لوڈ", nav_privacy:"پرائیویسی", nav_sources:"مصادر",
+  nav_home:"ہوم", nav_features:"خصوصیات", nav_tools:"اوزار", nav_video:"ویڈیو", nav_download:"ڈاؤن لوڈ", nav_privacy:"پرائیویسی", nav_sources:"مصادر", nav_zakat:"زکوٰۃ کیلکولیٹر",
   hero_badge:"مکمل مفت • بغیر اشتہارات • صدقہ جاریہ",
   hero_title:"آپ کا مکمل اسلامی ساتھی<br><span>قرآن، نماز اور اذکار کے لیے</span>",
   hero_sub:"درست اوقاتِ نماز، مکمل مصحف، مستند اذکار و دعائیں، براہِ راست اسلامی ریڈیو، انبیاء کے قصے اور آواز کے ذریعے حفظ کی دہرائی — چار زبانوں میں ایک پُرسکون اور خوبصورت ایپ میں۔",
