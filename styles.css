@@ -1179,3 +1179,22 @@ img,svg,video{max-width:100%}
 .lang-cycle{width:auto;height:42px;padding:0 14px;border-radius:999px;gap:7px}
 .lang-code{font-weight:900;font-size:.82rem;letter-spacing:.6px;line-height:1}
 @media(max-width:860px){.lang-cycle{height:40px;padding:0 12px}}
+
+/* ===== v100 mobile no-clip polish ===== */
+html,body{overflow-x:clip!important;max-width:100%}
+img,video{max-width:100%}
+.wrap{width:min(1180px,100% - 32px)}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  h1{font-size:clamp(1.9rem,9vw,2.6rem);line-height:1.35;overflow-wrap:break-word}
+  h2{overflow-wrap:break-word}
+  .hero,.hero .wrap{text-align:center}
+  .hero .sub{margin-inline:auto}
+  #daily-tools .dt-verse-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #daily-tools .dt-verse-actions .dt-btn{width:100%;min-width:0;padding-inline:8px;font-size:.88rem;white-space:nowrap;overflow:hidden}
+  #daily-tools .dt-prayer-grid>*{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .review-submit,.store-btn,.download-btns button{justify-content:center;text-align:center}
+  footer .wrap,footer{text-align:center}
+  #salawatFab{width:60px;height:60px;bottom:14px;inset-inline-end:14px}
+  section{padding-inline:0}
+}
