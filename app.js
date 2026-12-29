@@ -588,6 +588,7 @@
     var L = SALAWAT[lang] || SALAWAT.ar, total = salawatTotal();
     var themeId = document.documentElement.dataset.theme || "emerald";
     if (window.SALAWAT_IMG) el("salawatFabImg").src = window.SALAWAT_IMG[themeId] || window.SALAWAT_IMG.emerald;
+    if (window.SALAWAT_ICON && el("salawatLogo")) el("salawatLogo").src = window.SALAWAT_ICON[themeId] || window.SALAWAT_ICON.emerald;
     el("salawatBadge").textContent = total;
     el("salawatKicker").textContent = L.kicker;
     el("salawatTitle").textContent = L.title;
