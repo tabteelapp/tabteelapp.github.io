@@ -917,3 +917,6 @@ img,svg,video{max-width:100%}
 .salawat-reminder-btns button{padding:6px 12px;border-radius:999px;border:1px solid rgba(201,164,74,.5);background:transparent;color:inherit;font-family:Cairo,sans-serif;font-weight:700;cursor:pointer}
 .salawat-reminder-btns button.active{background:linear-gradient(135deg,#E5C158,#B98A2E);color:#231a05}
 @media(max-width:640px){#salawatFab{width:62px;height:62px;bottom:14px;inset-inline-end:14px}.salawat-card{padding:18px}}
+
+/* v78 salawat badge inside */
+#salawatBadge{top:1px;inset-inline-end:1px}

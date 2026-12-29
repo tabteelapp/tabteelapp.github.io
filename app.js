@@ -584,7 +584,7 @@
   var salawatIdx = 0, salawatAudio = null, salawatTimer = null;
   function salawatTotal(){ return parseInt(localStorage.getItem("tabteel-salawat")||"0",10)||0; }
   function renderSalawat(){
-    if (!el("salawatFab")) return;
+    if (!el("salawatFab") || typeof SALAWAT === "undefined" || !SALAWAT) return;
     var L = SALAWAT[lang] || SALAWAT.ar, total = salawatTotal();
     var themeId = document.documentElement.dataset.theme || "emerald";
     if (window.SALAWAT_IMG) el("salawatFabImg").src = window.SALAWAT_IMG[themeId] || window.SALAWAT_IMG.emerald;
