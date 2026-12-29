@@ -1074,3 +1074,12 @@ img,svg,video{max-width:100%}
 #daily-tools .dt-wave{gap:3px}
 .dt-radio-station{font-size:1rem}
 }
+
+/* ===== v88 daily tools polish ===== */
+#daily-tools .dt-hijri h3{white-space:nowrap}
+#daily-tools .dt-hijri-date{white-space:nowrap}
+@media(max-width:640px){#daily-tools .dt-hijri-date{font-size:1.02rem}.dt-occasion{font-size:.82rem;padding:7px 12px}}
+.dt-verse-actions{display:flex;gap:10px}
+.dt-verse-actions>*{flex:1 1 0;min-width:0;justify-content:center}
+.dt-progress{height:7px;background:color-mix(in srgb,var(--gold,#D4AF37) 28%,transparent);border-top:1px solid color-mix(in srgb,var(--gold,#D4AF37) 35%,transparent)}
+.dt-progress i{background:linear-gradient(90deg,#B98A2E,#E5C158,#F3D98B);box-shadow:0 0 16px rgba(229,193,88,.95)}
