@@ -14,7 +14,7 @@
       prayerErr: "تعذّر تحميل المواقيت، حاول مرة أخرى.", prayerFoot: "للأذان الكامل وودجات الشاشة — حمّل تبتيل",
       fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء",
       verse: "آية اليوم", shareWa: "مشاركة على واتساب", copy: "نسخ الآية", copied: "تم النسخ ✓",
-      radio: "إذاعة القرآن الكريم", saudi: "إذاعة السعودية", cairo: "إذاعة القاهرة", play: "تشغيل", stop: "إيقاف", playing: "يُبث الآن",
+      radio: "إذاعة القرآن الكريم", zakatCard: "حاسبة الزكاة", zakatSub: "احسب زكاة مالك وذهبك بسعر الذهب الحي، واعرف هل بلغ مالك النصاب.", zakatCta: "احسب زكاتك الآن", saudi: "إذاعة السعودية", cairo: "إذاعة القاهرة", play: "تشغيل", stop: "إيقاف", playing: "يُبث الآن",
       cities: ["مكة المكرمة", "المدينة المنورة", "الرياض", "القاهرة", "دبي", "إسطنبول", "باريس", "لندن", "كراتشي"] },
     en: { title: "Tabteel Daily Tools", sub: "Daily blessings from Tabteel — Hijri date, prayer times, verse of the day and Quran radio.",
       hijri: "Today's Hijri date", nextOcc: "Nearest occasion", daysLeft: function (n) { return n === 0 ? "Today!" : "in " + n + " days"; },
@@ -23,7 +23,7 @@
       prayerErr: "Could not load prayer times, please try again.", prayerFoot: "Full adhan & widgets — get Tabteel",
       fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha",
       verse: "Verse of the Day", shareWa: "Share on WhatsApp", copy: "Copy verse", copied: "Copied ✓",
-      radio: "Quran Radio", saudi: "Saudi Quran Radio", cairo: "Cairo Quran Radio", play: "Play", stop: "Stop", playing: "Now playing",
+      radio: "Quran Radio", zakatCard: "Zakat Calculator", zakatSub: "Calculate zakat on your money and gold at live gold prices, and check the nisab.", zakatCta: "Calculate your zakat", saudi: "Saudi Quran Radio", cairo: "Cairo Quran Radio", play: "Play", stop: "Stop", playing: "Now playing",
       cities: ["Makkah", "Madinah", "Riyadh", "Cairo", "Dubai", "Istanbul", "Paris", "London", "Karachi"] },
     fr: { title: "Outils quotidiens Tabteel", sub: "Bienfaits quotidiens de Tabteel — date hégirienne, horaires de prière, verset du jour et radio du Coran.",
       hijri: "Date hégirienne du jour", nextOcc: "Prochaine occasion", daysLeft: function (n) { return n === 0 ? "Aujourd'hui !" : "dans " + n + " jours"; },
@@ -32,7 +32,7 @@
       prayerErr: "Impossible de charger les horaires, réessayez.", prayerFoot: "Adhan complet & widgets — Tabteel",
       fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha",
       verse: "Verset du jour", shareWa: "Partager sur WhatsApp", copy: "Copier le verset", copied: "Copié ✓",
-      radio: "Radio du Coran", saudi: "Radio saoudienne", cairo: "Radio du Caire", play: "Écouter", stop: "Arrêter", playing: "En cours",
+      radio: "Radio du Coran", zakatCard: "Calculateur de Zakat", zakatSub: "Calculez la zakat de votre argent et de votre or au prix de l'or en direct.", zakatCta: "Calculer votre zakat", saudi: "Radio saoudienne", cairo: "Radio du Caire", play: "Écouter", stop: "Arrêter", playing: "En cours",
       cities: ["La Mecque", "Médine", "Riyad", "Le Caire", "Dubaï", "Istanbul", "Paris", "Londres", "Karachi"] },
     ur: { title: "تبتیل کے روزمرہ اوزار", sub: "تبتیل کی روزانہ برکتیں — ہجری تاریخ، نماز کے اوقات، آج کی آیت اور قرآن ریڈیو۔",
       hijri: "آج کی ہجری تاریخ", nextOcc: "قریب ترین موقع", daysLeft: function (n) { return n === 0 ? "آج!" : n + " دن بعد"; },
@@ -41,7 +41,7 @@
       prayerErr: "اوقات لوڈ نہیں ہو سکے، دوبارہ کوشش کریں۔", prayerFoot: "مکمل اذان و وِجٹس — تبتیل ڈاؤن لوڈ کریں",
       fajr: "فجر", dhuhr: "ظہر", asr: "عصر", maghrib: "مغرب", isha: "عشاء",
       verse: "آج کی آیت", shareWa: "واٹس ایپ پر بانٹیں", copy: "آیت کاپی کریں", copied: "کاپی ہو گیا ✓",
-      radio: "قرآن ریڈیو", saudi: "سعودی قرآن ریڈیو", cairo: "قاہرہ قرآن ریڈیو", play: "چلائیں", stop: "روکیں", playing: "ابھی چل رہا ہے",
+      radio: "قرآن ریڈیو", zakatCard: "زکاۃ کیلکولیٹر", zakatSub: "سونے کی لائیو قیمت پر اپنے مال اور سونے کی زکاۃ معلوم کریں۔", zakatCta: "اپنی زکاۃ معلوم کریں", saudi: "سعودی قرآن ریڈیو", cairo: "قاہرہ قرآن ریڈیو", play: "چلائیں", stop: "روکیں", playing: "ابھی چل رہا ہے",
       cities: ["مکہ مکرمہ", "مدینہ منورہ", "ریاض", "قاہرہ", "دبئی", "استنبول", "پیرس", "لندن", "کراچی"] }
   };
   function t() { return L[lang()] || L.ar; }
@@ -290,7 +290,7 @@
     setText("dtVerseTitle", t().verse);
     var waB = el("dtVerseWa"); if (waB) waB.innerHTML = ICON.wa + "<span></span>", waB.querySelector("span").textContent = t().shareWa;
     var cpB = el("dtVerseCopy"); if (cpB) cpB.innerHTML = ICON.copy + "<span></span>", cpB.querySelector("span").textContent = t().copy;
-    setText("dtRadioTitle", t().radio); setText("dtStationSaudi", t().saudiShort); setText("dtStationCairo", t().cairoShort);
+    setText("dtRadioTitle", t().radio); setText("dtZakatTitle", t().zakatCard); setText("dtZakatSub", t().zakatSub); setText("dtZakatCta", t().zakatCta); setText("dtStationSaudi", t().saudiShort); setText("dtStationCairo", t().cairoShort);
     renderHijri(); renderVerse(); renderRadio();
     if (prayerData) renderPrayer();
     if (initPrayer.fillCities) initPrayer.fillCities();
