@@ -1091,3 +1091,8 @@ img,svg,video{max-width:100%}
 .dt-zakat-icon svg{width:32px;height:32px}
 .dt-zakat-sub{margin:0;opacity:.85;line-height:1.8;max-width:34ch}
 .dt-zakat-cta{margin-top:4px;padding:10px 26px;border-radius:999px;background:linear-gradient(135deg,#E5C158,#B98A2E);color:#231a05;font-weight:800;white-space:nowrap;box-shadow:0 8px 22px rgba(185,138,46,.35)}
+
+/* ===== v90 prayer card same glass as other daily cards ===== */
+#daily-tools .dt-prayer-card{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,transparent),color-mix(in srgb,var(--bg) 42%,transparent))}
+[data-mode="day"] #daily-tools .dt-prayer-card{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(250,245,232,.82))}
+#daily-tools .dt-prayer-card::after{opacity:.03}
