@@ -1238,3 +1238,8 @@ img,video{max-width:100%}
   [dir="ltr"] .hero-trio .side-l{transform:rotateY(-22deg) rotateZ(3deg) translateX(26px)}
   footer,footer .wrap{text-align:start}
 }
+
+/* ===== v106 trio fully inside mobile screen ===== */
+@media(max-width:640px){
+  .hero-trio{transform:scale(.84);transform-origin:center top;margin-bottom:-56px}
+}
