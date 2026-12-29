@@ -279,6 +279,27 @@
     else { a.href = "#download"; a.setAttribute("aria-disabled", "true"); }
     return a;
   }
+
+  var downloadCountVal = null;
+  var DL_LABEL = {ar:"مرة تحميل للتطبيق",en:"app downloads",fr:"téléchargements de l'application",ur:"ایپ ڈاؤن لوڈز"};
+  function renderDownloadCount(){
+    var p = el("downloadCount"); if (!p || downloadCountVal === null) return;
+    var loc = {ar:"ar-EG",en:"en-US",fr:"fr-FR",ur:"ur-PK"}[lang];
+    p.textContent = "⬇ " + downloadCountVal.toLocaleString(loc) + " " + (DL_LABEL[lang]||DL_LABEL.ar);
+    p.hidden = false;
+  }
+  function countDownload(){
+    try { if (sessionStorage.getItem("tabteel-dl-counted")==="1") return; sessionStorage.setItem("tabteel-dl-counted","1"); } catch(e){}
+    fetch("https://abacus.jasoncameron.dev/hit/tabteelapp-com/downloads").then(function(r){return r.json();}).then(function(d){
+      if (typeof d.value==="number") { downloadCountVal=d.value; renderDownloadCount(); }
+    }).catch(function(){});
+  }
+  function initDownloadCount(){
+    if (!el("downloadCount")) return;
+    fetch("https://abacus.jasoncameron.dev/get/tabteelapp-com/downloads").then(function(r){return r.json();}).then(function(d){
+      if (typeof d.value==="number") { downloadCountVal=d.value; renderDownloadCount(); }
+    }).catch(function(){});
+  }
   function buildDownload() {
     var row = el("storeRow"); if (!row) return;
     var c = TABTEEL_CONFIG;
@@ -289,7 +310,7 @@
       a.className = "btn btn-apk";
       a.innerHTML = '<span class="apk-glyph">⬇</span><span></span>';
       a.querySelector("span:last-child").textContent = c.apkDownloadUrl ? t().apk_btn : t().apk_btn + " • " + t().apk_soon_short;
-      if (c.apkDownloadUrl) { a.href = c.apkDownloadUrl; a.setAttribute("download", ""); }
+      if (c.apkDownloadUrl) { a.href = c.apkDownloadUrl; a.setAttribute("download", ""); a.addEventListener("click", countDownload); }
       else { a.href = "#download"; a.classList.add("soon"); }
       primary.appendChild(a);
     }
@@ -307,6 +328,7 @@
         var li = document.createElement("li"); li.textContent = s; steps.appendChild(li);
       });
     }
+    renderDownloadCount();
     el("versionNote").textContent = t().version + " " + c.apkVersion + " • " + t().hero_badge;
   }
 
@@ -639,5 +661,5 @@
   }
 
   applyLanguage();
-  initCounter();
+  initCounter(); initDownloadCount();
 })();

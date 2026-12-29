@@ -923,3 +923,7 @@ img,svg,video{max-width:100%}
 
 /* v79 salawat header logo */
 .salawat-logo{width:52px;height:52px;border-radius:14px;padding:0;background:none;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.35);flex:none}
+
+/* v84 download counter */
+.download-count{display:inline-flex;align-items:center;gap:8px;margin:14px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(201,164,74,.5);background:rgba(201,164,74,.1);color:#C9A44A;font-weight:800;font-size:15px;font-family:Cairo,sans-serif}
+[data-mode="day"] .download-count{color:var(--s,#B98A2E)}
