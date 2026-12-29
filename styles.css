@@ -1217,3 +1217,12 @@ img,video{max-width:100%}
 .lang-cycle{margin-inline-start:0!important}
 .header-in .brand{margin-inline-end:auto!important}
 .header-in .burger{margin-inline-start:0!important}
+
+/* ===== v104 no left clipping LTR/RTL ===== */
+.hero{overflow-x:clip}
+.hero-trio{max-width:100%;overflow:visible}
+@media(max-width:640px){
+  .hero h1{font-size:clamp(1.75rem,8.2vw,2.4rem)}
+  .hero .lead{font-size:1rem}
+  .header-in{gap:7px}
+}
