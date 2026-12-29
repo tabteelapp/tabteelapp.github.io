@@ -1212,3 +1212,8 @@ img,video{max-width:100%}
 
 /* ===== v102 medallion smaller on mobile ===== */
 @media(max-width:640px){#salawatFab{width:56px;height:56px}}
+
+/* ===== v103 header controls beside language, final ===== */
+.lang-cycle{margin-inline-start:0!important}
+.header-in .brand{margin-inline-end:auto!important}
+.header-in .burger{margin-inline-start:0!important}
