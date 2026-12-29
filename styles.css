@@ -1119,3 +1119,30 @@ img,svg,video{max-width:100%}
   #daily-tools .dt-occasion{font-size:.8rem;padding:8px 12px;gap:7px}
   .dt-hourglass{width:20px;height:20px}
 }
+
+/* ===== v93 radio player redesign + support/share polish ===== */
+/* Radio: centered luxury player */
+#daily-tools .dt-radio-row{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding-top:8px}
+#daily-tools .dt-play-btn{width:84px;height:84px;box-shadow:0 0 0 10px color-mix(in srgb,var(--gold,#D4AF37) 14%,transparent),0 0 44px color-mix(in srgb,var(--gold,#D4AF37) 45%,transparent)}
+#daily-tools .dt-radio-meta{text-align:center}
+#daily-tools .dt-radio-station{font-size:1.12rem}
+#daily-tools .dt-wave{height:26px;justify-content:center}
+#daily-tools .dt-wave i{width:4px}
+/* Support: badge only, centered, tidy text */
+#supportKicker{display:none!important}
+.support-card{text-align:center}
+.support-badge{display:block;width:fit-content;margin:0 auto 6px}
+.support-card h2{text-align:center}
+.support-card .sub{text-align:center;margin-inline:auto;max-width:58ch;line-height:2.05}
+.support-btn{margin-inline:auto}
+.support-pay{text-align:center}
+/* Share: all buttons one shape/height */
+.share-main{height:56px;padding:0 20px;border-radius:999px;font-size:1.02rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.share-row{grid-template-columns:repeat(3,1fr);gap:12px}
+.share-btn{height:56px;padding:0 8px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+@media(max-width:640px){
+  .share-row{grid-template-columns:repeat(3,1fr);gap:8px}
+  .share-btn{height:52px;font-size:.9rem}
+  .share-btn.copy{grid-column:auto}
+  .share-main{height:52px}
+}
