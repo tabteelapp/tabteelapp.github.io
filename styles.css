@@ -1146,3 +1146,12 @@ img,svg,video{max-width:100%}
   .share-btn.copy{grid-column:auto}
   .share-main{height:52px}
 }
+
+/* ===== v94 header: brand alone at start, controls at end, globe language icon ===== */
+.header-in .brand{margin-inline-end:auto}
+.lang-cycle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%}
+@media(max-width:860px){
+  .header-in{gap:8px}
+  .header-in .burger{margin-inline-start:auto}
+  .lang-cycle{width:40px;height:40px}
+}
