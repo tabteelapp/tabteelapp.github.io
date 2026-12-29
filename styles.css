@@ -1108,3 +1108,14 @@ img,svg,video{max-width:100%}
 @keyframes hgStream{to{stroke-dashoffset:-3.4}}
 @keyframes hgTop{0%{transform:scaleY(1);opacity:1}68%{transform:scaleY(.15);opacity:.55}72%,100%{transform:scaleY(1);opacity:1}}
 @keyframes hgBottom{0%{transform:scaleY(.25);opacity:.6}68%{transform:scaleY(1);opacity:1}72%,100%{transform:scaleY(.25);opacity:.6}}
+
+/* ===== v92 hijri bar no overlap ===== */
+#daily-tools .dt-hijri{flex-wrap:wrap}
+#daily-tools .dt-hijri-main{flex:1 1 220px;min-width:0}
+#daily-tools .dt-occasion{margin-inline-start:auto}
+@media(max-width:640px){
+  #daily-tools .dt-hijri{gap:10px}
+  #daily-tools .dt-hijri-main{flex-basis:150px}
+  #daily-tools .dt-occasion{font-size:.8rem;padding:8px 12px;gap:7px}
+  .dt-hourglass{width:20px;height:20px}
+}
