@@ -774,3 +774,12 @@ img,svg,video{max-width:100%}
   box-shadow:0 16px 36px rgba(0,0,0,.07);color:var(--p)}
 [data-mode="day"] .store-btn svg{color:var(--s)}
 [data-mode="day"] .store-btn small{color:var(--muted)}
+
+/* ===== v68: big logo matches header logo ===== */
+.app-icon-big{filter:none!important;width:150px;height:auto;padding:26px 22px;box-sizing:border-box;
+  border-radius:30px;background:var(--bg-2);border:1px solid var(--line)}
+[data-theme="emerald"] .app-icon-big{background:#06362B}
+[data-theme="sapphire"] .app-icon-big{background:#0E2D4C}
+[data-theme="rose"] .app-icon-big{background:#402939}
+[data-theme="turquoise"] .app-icon-big{background:#0E4D57}
+[data-theme="obsidian"] .app-icon-big{background:#141416}
