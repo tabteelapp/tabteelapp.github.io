@@ -635,6 +635,7 @@
         if (min > 0) salawatTimer = setInterval(playSalawat, min*60*1000);
       });
     });
+    salawatTimer = setInterval(playSalawat, 60*1000);
   }
 
   applyLanguage();
