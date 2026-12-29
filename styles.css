@@ -1170,3 +1170,7 @@ img,svg,video{max-width:100%}
 @keyframes salawatFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
 #salawatFab:active{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#salawatFab{animation:salawatPulse 3.2s ease-in-out infinite}}
+
+/* ===== v98 header controls grouped beside language ===== */
+@media(max-width:860px){.header-in .burger{margin-inline-start:0}}
+.header-in .brand{margin-inline-end:auto}
