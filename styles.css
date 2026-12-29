@@ -1164,3 +1164,9 @@ img,svg,video{max-width:100%}
 .share-btn.copy{background:linear-gradient(135deg,color-mix(in srgb,var(--deep,#06362B) 82%,#fff 6%),color-mix(in srgb,var(--deep,#06362B) 62%,#000 12%));color:#F8F6F1;border:1px solid color-mix(in srgb,var(--gold,#D4AF37) 55%,transparent);box-shadow:0 10px 24px rgba(0,0,0,.22)}
 [data-mode="day"] .share-btn.copy{background:linear-gradient(135deg,var(--p,#06362B),color-mix(in srgb,var(--p,#06362B) 72%,#000));color:#fff}
 .share-btn.wa,.share-btn.fb{box-shadow:0 10px 24px rgba(0,0,0,.22)}
+
+/* ===== v97 salawat medallion truly floating ===== */
+#salawatFab{animation:salawatFloat 4.2s ease-in-out infinite,salawatPulse 3.2s ease-in-out infinite;will-change:transform}
+@keyframes salawatFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+#salawatFab:active{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#salawatFab{animation:salawatPulse 3.2s ease-in-out infinite}}
