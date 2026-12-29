@@ -479,7 +479,7 @@
     var cyc = el("langCycle");
     if (cyc) cyc.textContent = LANG_LABEL[lang];
     applyStaticText();
-    buildThemeBar();
+    buildThemeBar(); renderShare();
     buildFeatures(); buildTools(); buildThemeCards(); buildGallery(); if (currentScreenIdx !== 1 && el("showcaseScreen")) el("showcaseScreen").src = screensForLang()[currentScreenIdx]; cycleMushafColors(); buildFaq();
     buildDownload(); applyVideo(); buildLegal(); applyFooter(); buildReviews(); buildSupport();
     renderScreens();

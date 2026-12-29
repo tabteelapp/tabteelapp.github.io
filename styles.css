@@ -843,3 +843,26 @@ img,svg,video{max-width:100%}
 .brand .logo-img{box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.14)}
 [data-mode="night"] .icon-btn,[data-mode="night"] .burger,[data-mode="night"] .lang-cycle{
   background:rgba(255,255,255,.06);border:1px solid var(--line)}
+
+/* ===== v75: share card ===== */
+.share-card{max-width:760px;margin:0 auto;padding:34px 30px;border-radius:28px;background:var(--card);
+  border:1px solid var(--line);box-shadow:0 24px 54px rgba(0,0,0,.16)}
+.share-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+.share-icon{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--line)}
+.share-head h2{margin:0 0 6px}
+.share-head p{margin:0;color:var(--muted)}
+.share-main{width:100%;padding:16px;border:none;border-radius:999px;cursor:pointer;font-family:inherit;
+  font-weight:900;font-size:1.05rem;color:#241A04;
+  background:linear-gradient(135deg,var(--gold-2,#E5C158),var(--gold,#D4AF37));
+  box-shadow:0 16px 36px rgba(212,175,55,.3)}
+.share-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.share-btn{padding:14px 8px;border-radius:999px;text-align:center;font-weight:900;cursor:pointer;
+  font-family:inherit;font-size:.98rem;border:1px solid var(--line);text-decoration:none}
+.share-btn.wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none}
+.share-btn.fb{background:linear-gradient(135deg,#1877F2,#0D5BD6);color:#fff;border:none}
+.share-btn.copy{background:transparent;color:var(--ink)}
+.share-follow{display:block;text-align:center;margin-top:18px;font-weight:900;color:var(--accent);text-decoration:none}
+[data-mode="day"] .share-card{background:#fff;box-shadow:0 22px 50px rgba(0,0,0,.08)}
+[data-mode="day"] .share-btn.copy{color:var(--p)}
+@media(max-width:640px){.share-row{grid-template-columns:1fr 1fr}.share-btn.copy{grid-column:1/-1}}
