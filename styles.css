@@ -783,3 +783,17 @@ img,svg,video{max-width:100%}
 [data-theme="rose"] .app-icon-big{background:#402939}
 [data-theme="turquoise"] .app-icon-big{background:#0E4D57}
 [data-theme="obsidian"] .app-icon-big{background:#141416}
+
+/* ===== v69: square logo frame, shining gold border + sweep ===== */
+.logo-shine{position:relative;display:block;width:132px;height:132px;margin:0 auto 22px;
+  border-radius:30px;overflow:hidden;
+  box-shadow:0 24px 54px rgba(0,0,0,.35),0 0 0 2px rgba(212,175,55,.85),0 0 26px rgba(212,175,55,.55);
+  animation:logoGlow 2.6s ease-in-out infinite}
+.logo-shine .app-icon-big{width:100%;height:100%;margin:0;padding:30px 20px;border:none;border-radius:30px}
+.logo-shine::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.42) 48%,rgba(255,230,160,.55) 52%,transparent 68%);
+  transform:translateX(-130%);animation:logoSweep 3.2s ease-in-out infinite}
+@keyframes logoGlow{
+  0%,100%{box-shadow:0 24px 54px rgba(0,0,0,.35),0 0 0 2px rgba(212,175,55,.75),0 0 18px rgba(212,175,55,.4)}
+  50%{box-shadow:0 24px 54px rgba(0,0,0,.35),0 0 0 2px rgba(255,215,110,1),0 0 38px rgba(212,175,55,.85)}}
+@keyframes logoSweep{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
