@@ -761,3 +761,16 @@ img,svg,video{max-width:100%}
 [data-mode="day"] footer{background:linear-gradient(180deg,transparent,#F3ECDB)}
 [data-mode="day"] .theme-menu{background:#fff;border:1px solid var(--line)}
 [data-mode="day"] .theme-dot{background:#FDFBF7;color:var(--p);border:1px solid var(--line)}
+
+/* ===== v67: themed app icon + clean store buttons ===== */
+[data-theme="sapphire"] .app-icon-big{filter:hue-rotate(38deg) saturate(1.15)}
+[data-theme="rose"] .app-icon-big{filter:hue-rotate(118deg) saturate(.85) brightness(1.05)}
+[data-theme="turquoise"] .app-icon-big{filter:hue-rotate(18deg)}
+[data-theme="obsidian"] .app-icon-big{filter:grayscale(.92) brightness(.9) contrast(1.1)}
+.store-btn{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);
+  box-shadow:0 14px 32px rgba(0,0,0,.14)}
+.store-btn svg{color:var(--accent)}
+[data-mode="day"] .store-btn{background:#fff;border:1px solid var(--line);
+  box-shadow:0 16px 36px rgba(0,0,0,.07);color:var(--p)}
+[data-mode="day"] .store-btn svg{color:var(--s)}
+[data-mode="day"] .store-btn small{color:var(--muted)}
