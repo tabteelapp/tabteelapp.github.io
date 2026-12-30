@@ -290,7 +290,7 @@
   }
   function countDownload(){
     try { if (sessionStorage.getItem("tabteel-dl-counted")==="1") return; sessionStorage.setItem("tabteel-dl-counted","1"); } catch(e){}
-    fetch("https://abacus.jasoncameron.dev/hit/tabteelapp-com/downloads").then(function(r){return r.json();}).then(function(d){
+    fetch("https://abacus.jasoncameron.dev/hit/tabteelapp-com/downloads",{keepalive:true}).then(function(r){return r.json();}).then(function(d){
       if (typeof d.value==="number") { downloadCountVal=d.value; renderDownloadCount(); }
     }).catch(function(){});
   }
