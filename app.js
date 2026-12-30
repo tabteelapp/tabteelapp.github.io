@@ -284,21 +284,36 @@
   var DL_LABEL = {ar:"مرة تحميل للتطبيق",en:"app downloads",fr:"téléchargements de l'application",ur:"ایپ ڈاؤن لوڈز"};
   function renderDownloadCount(){
     var p = el("downloadCount"); if (!p || downloadCountVal === null) return;
+    if (!downloadCountVal) { p.hidden = true; return; }
     var loc = {ar:"ar-EG",en:"en-US",fr:"fr-FR",ur:"ur-PK"}[lang];
     p.textContent = "⬇ " + downloadCountVal.toLocaleString(loc) + " " + (DL_LABEL[lang]||DL_LABEL.ar);
     p.hidden = false;
   }
   function countDownload(){
-    try { if (sessionStorage.getItem("tabteel-dl-counted")==="1") return; sessionStorage.setItem("tabteel-dl-counted","1"); } catch(e){}
-    fetch("https://abacus.jasoncameron.dev/hit/tabteelapp-com/downloads",{keepalive:true}).then(function(r){return r.json();}).then(function(d){
-      if (typeof d.value==="number") { downloadCountVal=d.value; renderDownloadCount(); }
-    }).catch(function(){});
+    if (typeof downloadCountVal === "number") { downloadCountVal += 1; renderDownloadCount(); }
   }
   function initDownloadCount(){
     if (!el("downloadCount")) return;
-    fetch("https://abacus.jasoncameron.dev/get/tabteelapp-com/downloads").then(function(r){return r.json();}).then(function(d){
-      downloadCountVal = (typeof d.value==="number") ? d.value : 0; renderDownloadCount();
-    }).catch(function(){});
+    var KEY = "tabteel-dl-cache", TTL = 10 * 60 * 1000;
+    try {
+      var cached = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (cached && typeof cached.value === "number") {
+        downloadCountVal = cached.value; renderDownloadCount();
+        if (Date.now() - cached.ts < TTL) return;
+      }
+    } catch(e){}
+    fetch("https://api.github.com/repos/tabteelapp/tabteelapp.github.io/releases")
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(releases){
+        var total = 0;
+        (releases || []).forEach(function(rel){
+          (rel.assets || []).forEach(function(asset){
+            if (/\.apk$/i.test(asset.name || "")) total += asset.download_count || 0;
+          });
+        });
+        downloadCountVal = total; renderDownloadCount();
+        try { localStorage.setItem(KEY, JSON.stringify({value: total, ts: Date.now()})); } catch(e){}
+      }).catch(function(){ /* keep last cached value */ });
   }
   function buildDownload() {
     var row = el("storeRow"); if (!row) return;
