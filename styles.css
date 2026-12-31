@@ -1260,3 +1260,18 @@ img,video{max-width:100%}
 .btn:active,.share-btn:active,.dt-btn:active{transform:scale(.97)}
 header{backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
 @media(prefers-reduced-motion:reduce){.reveal{filter:none}}
+
+/* ===== v112 mobile-visible motion ===== */
+.reveal{transform:translateY(46px) scale(.965)}
+.reveal.in{transform:none}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-phones,.phones,.trio{animation:heroFloat 5.5s ease-in-out infinite}
+.dt-card,.card,.share-card,.support-card,.lang-card,.tool-card{touch-action:pan-y}
+.dt-card:active,.card:active,.share-card:active{transform:scale(.975)}
+.btn:active,.share-btn:active,.share-main:active{transform:scale(.95)}
+.section-head h2,.sec-head h2{position:relative}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,193,88,.45)}50%{box-shadow:0 0 0 12px rgba(229,193,88,0)}}
+.btn-apk{animation:goldPulse 2.6s ease-out infinite}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,236,180,.75),rgba(229,193,88,0) 70%);transform:translate(-50%,-50%) scale(0);animation:rippleGo .65s var(--ease-premium) forwards}
+@keyframes rippleGo{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero-phones,.phones,.trio,.btn-apk{animation:none}}

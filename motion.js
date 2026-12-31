@@ -50,4 +50,29 @@
       btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
     });
   }
+
+  // Touch tilt: card follows the finger (mobile-visible)
+  document.querySelectorAll(".dt-card, .card, .share-card").forEach(function(card){
+    card.addEventListener("pointermove", function(ev){
+      if (ev.pointerType === "mouse") return;
+      var r = card.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      card.style.transform = "perspective(800px) rotateX(" + ((0.5-y)*6).toFixed(2) + "deg) rotateY(" + ((x-0.5)*6).toFixed(2) + "deg) scale(.99)";
+    });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(t){
+      card.addEventListener(t, function(){ card.style.transform = ""; });
+    });
+  });
+  // Gold ripple on tap for main buttons
+  document.querySelectorAll(".btn, .share-main, .share-btn, .dt-btn").forEach(function(btn){
+    btn.style.position = btn.style.position || "relative";
+    btn.style.overflow = "hidden";
+    btn.addEventListener("pointerdown", function(ev){
+      var r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+      var s = document.createElement("span"); s.className = "ripple";
+      s.style.width = s.style.height = d + "px";
+      s.style.left = (ev.clientX - r.left) + "px"; s.style.top = (ev.clientY - r.top) + "px";
+      btn.appendChild(s); setTimeout(function(){ s.remove(); }, 700);
+    });
+  });
 })();
