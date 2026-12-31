@@ -1247,3 +1247,16 @@ img,video{max-width:100%}
 /* ===== v107 footer contact column white ===== */
 .footer-grid>div:last-child ul a,.footer-grid>div:last-child .footer-domain a{color:#fff!important}
 [data-mode="day"] .footer-grid>div:last-child ul a,[data-mode="day"] .footer-grid>div:last-child .footer-domain a{color:var(--p,#06362B)!important}
+
+
+/* ===== v111 premium motion layer ===== */
+:root{--ease-premium:cubic-bezier(.22,1,.36,1)}
+.reveal{transform:translateY(30px);filter:blur(6px);transition:opacity .9s var(--ease-premium),transform .9s var(--ease-premium),filter .9s var(--ease-premium)}
+.reveal.in{transform:none;filter:none}
+.dt-card,.card,.share-card,.support-card{transition:transform .45s var(--ease-premium),box-shadow .45s var(--ease-premium);will-change:transform}
+.dt-card::before,.share-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(229,193,88,.14),transparent 65%)}
+.dt-card:hover::before,.share-card:hover::before{opacity:1}
+.btn,.share-btn,.share-main,.dt-btn,.icon-btn,.burger,.lang-cycle{transition:transform .35s var(--ease-premium),box-shadow .35s var(--ease-premium),background .3s,color .3s}
+.btn:active,.share-btn:active,.dt-btn:active{transform:scale(.97)}
+header{backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+@media(prefers-reduced-motion:reduce){.reveal{filter:none}}
